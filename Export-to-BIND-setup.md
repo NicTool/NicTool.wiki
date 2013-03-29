@@ -1,0 +1,45 @@
+# Export to BIND setup
+
+
+## There are 2 ways to export to BIND
+
+1. Run nt_export on the BIND nameserver
+
+This is generally only used when BIND is running on the same server as NicTool Server. Just configure the data directory in the web interface to export to /etc/namedb/master. If the nictool export user has permission to write there, it will. Otherwise, it export to a data directory in the exports working directory, expect you to export via method #2.
+
+One should not entertain using this method with remote BIND installs. The remote nameserver would need the mysql client installed and permission to connect to the NicTool database to export the data.
+
+2. Run nt_export on the NicTool server and push data to the remote NS
+
+These directions assume you already have [NicTool Server installed](http://www.nictool.com/docs/server/install.shtml).
+
+    # cd /usr/local/nictool; mkdir ns1.example.com
+    # cd ns1.example.com
+    # ln -s ../server/bin/nt_export.pl
+    # su - m nictool -c ./nt_export.pl
+
+If NicTool Server is set up according to the instructions, the export script will connect to the nictool database and display of list of your nameservers. Choose the correct NSID and run the export:
+
+    # su -m nictool -c './nt_export.pl -nsid 4'
+
+You should see some output explaining what just happened:
+
+    nsid 4 reading DB settings from ../server/lib/nictoolserver.conf
+    nsid 4 has 256 zones, 0 changed, export dir (/etc/namedb/master) not writable, created /usr/local/nictool/ns1.example.com/data-ns1.example.com, exiting
+
+The export just ran, but since no changes have been made since the last success export, it didn't export anything. So we force it to export:
+
+    # su -m nictool -c './nt_export.pl -nsid 4 -force'
+
+And now we get export results:
+
+    nsid 4 reading DB settings from ../server/lib/nictoolserver.conf
+    nsid 4 has 256 zones, 0 changed, export dir (/etc/namedb/master) not writable, forced, retrieved 256 zones, exported, complete
+
+If we look in your export directory, we'll see the appearance of a new directory, and a new file:
+
+    # ls
+    data-ns1.example.com	nt_export.pl		run
+
+The _run_ file is meant to be executed by root, via daemontools, cron, or whatever other means you wish. It has several example entries, the active one of which 
+
