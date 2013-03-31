@@ -4,20 +4,14 @@
 
 When building djbdns, no patches or customized versions of tinydns are necessary. NicTool's export routines use tinydns' generic record support to publish DNS records that tinydns doesn't natively support (SPF, SRV, AAAA, LOC, NAPTR, SSHFP). The djbdns IPv6 patch is not necessary to publish AAAA records, but it **is** necessary to bind tinydns to an IPv6 IP. 
 
+Instructions are available for installing djbdns on [FreeBSD](Install-djbdns-on-FreeBSD) and [CentOS](Install-djbdns-on-CentOS).
+
 # Set up tinydns service
 
 It's a good idea to use up a special user account just for the tinydns DNS server. On the DNS server, run these commands, substituting for the local user and groups names you just set up for tinydns:
 
     tinydns-conf tinydns_user tinydns_group /usr/local/tinydns-ns1 10.0.0.1
     axfrdns-conf tinydns_user tinydns_group /usr/local/axfrdns-ns1 /usr/local/tinydns-ns1 10.0.0.1
-
-## enable svscan
-
------ FreeBSD ports -----
-    echo "svscan_enable=\"YES\"" >> /etc/rc.conf
-    mkdir /var/service
-    /usr/local/etc/rc.d/svscan.sh start
-    ln -s /var/service /service
 
 ## start up tinydns & axfrdns
 
@@ -63,4 +57,3 @@ The nt_export.pl script will also leave behind a 'run' file in the export direct
      vim run (uncomment the 'run' entry for the desired deployment model)
 
 # Add servers to supervised directory.
-
