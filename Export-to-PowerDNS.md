@@ -4,7 +4,7 @@ Included in the NicTool Server distribution is the file bin/nt_powerdns.pl. That
 
 ***
 
-# [PowerDNS tinydns backend](http://doc.powerdns.com/html/tinydnsbackend.html)
+# PowerDNS [tinydns backend](http://doc.powerdns.com/html/tinydnsbackend.html)
 
 You can set up NicTool to export to tinydns and PowerDNS can serve directly from the data.cdb file. Until 2011, NicTool only exported to tinydns. I can't think of a reason to choose this option today.
 
