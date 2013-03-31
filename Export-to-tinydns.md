@@ -1,22 +1,25 @@
 # install djbdns
 
-## Patches
-
-When building djbdns, no patches or customized versions of tinydns are necessary. NicTool's export routines use tinydns' generic record support to publish DNS records that tinydns doesn't natively support (SPF, SRV, AAAA, LOC, NAPTR, SSHFP). The djbdns IPv6 patch is not necessary to publish AAAA records, but it **is** necessary to bind tinydns to an IPv6 IP. 
+Djbdns needs to be installed on the NicTool server and on each DNS server. No patches are necessary when building djbdns. NicTool's export routines use tinydns' generic record format to publish DNS records that tinydns doesn't natively support (SPF, SRV, AAAA, LOC, NAPTR, SSHFP). The djbdns IPv6 patch is not necessary to publish AAAA records, but it **is necessary** to bind tinydns to an IPv6 address.
 
 Instructions are available for installing djbdns on [FreeBSD](Install-djbdns-on-FreeBSD) and [CentOS](Install-djbdns-on-CentOS).
 
-# Set up tinydns service
+# Create the tinydns service
 
-It's a good idea to use up a special user account just for the tinydns DNS server. On the DNS server, run these commands, substituting for the local user and groups names you just set up for tinydns:
+On the DNS server(s), create a user account for the tinydns DNS server, and then create the services, substituting the user and group names you just created:
 
-    tinydns-conf tinydns_user tinydns_group /usr/local/tinydns-ns1 10.0.0.1
-    axfrdns-conf tinydns_user tinydns_group /usr/local/axfrdns-ns1 /usr/local/tinydns-ns1 10.0.0.1
+    tinydns-conf $tinydns_user $tinydns_group /usr/local/tinydns-ns1 10.0.0.1
+    axfrdns-conf $tinydns_user $tinydns_group /usr/local/axfrdns-ns1 /usr/local/tinydns-ns1 10.0.0.1
 
 ## start up tinydns & axfrdns
 
     ln -s /usr/local/tinydns/ns1 /service
-    ln -s /usr/local/nictool/ns1 /service
+    ln -s /usr/local/axfrdns/ns1 /service
+
+## enable TCP support in axfrdns
+
+    cd /usr/local/axfrdns/ns1
+
 
 # Set up NicTool export
 
