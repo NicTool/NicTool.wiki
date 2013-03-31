@@ -19,17 +19,23 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
 ## enable TCP support in axfrdns
 
     cd /usr/local/axfrdns/ns1
+    cat > tcp <<EOTCP
+    :allow,AXFR=""
+    :deny
+    EOTCP
+    make
 
+***
 
 # Set up NicTool export
 
-Using your system password editing tools (adduser, useradd, etc), add the user 'nt_export' for the export process to run as. Then, log into the nt_user account, generate SSH keys, and install the public key into ssh://ns1.example.com:.ssh/authorized_keys:
+On the NicTool server, create a system user for the NicTool export process to run as. Then, log into the nt_user account, generate SSH keys, and install the public key in tinydns@ns1:.ssh/authorized_keys. 
 
     su - nt_export
     ssh-keygen -r
     cat .ssh/id_rsa.pub
 
-Copy the contents of the SSH public key and paste it into the authorized_keys file on the tinydns server:
+Copy the contents of the SSH public key and paste it into the tinydns users authorized_keys file on the tinydns server:
 
     su - tinydns_user
     ssh-keygen -r
