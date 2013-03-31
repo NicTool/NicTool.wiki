@@ -65,4 +65,6 @@ The nt_export.pl script will also leave behind a 'run' file in the export direct
      Ctrl-C (cancel)
      vim run (uncomment the 'run' entry for the desired deployment model)
 
-# Add servers to supervised directory.
+# Start the NicTool export service
+
+     ln -s /usr/local/nictool/ns1 /service
