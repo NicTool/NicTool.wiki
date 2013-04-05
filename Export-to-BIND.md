@@ -85,6 +85,7 @@ Here are a few more settings that are appropriate for an authoritative only BIND
     recursion no;
     allow-recursion {"none"};
     allow-transfer {"none"};
+    version "NicTool BIND";
 
 Adjust the listen-on directive, if necessary, and restart BIND.
 
