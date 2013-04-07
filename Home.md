@@ -1,3 +1,6 @@
 Welcome to the NicTool wiki!
 
-There is some content here, click the Pages link, right ^ up ^ there!
+
+Click the Pages link, right ^ up ^ there! 
+
+More content is migrating in this direction.
