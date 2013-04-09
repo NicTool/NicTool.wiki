@@ -1,0 +1,22 @@
+# Frequently Asked Questions
+
+## What are NicTool's OS requirements?
+
+NicTool is written in perl. The client can be run on any platform that has perl and a web server. It has been tested under apache and lighttpd. NicToolServer requires MySQL and Apache. NicTool is known to run on Linux, FreeBSD, MacOS X, and other UNIX-like operating systems.
+
+## When does the nameserver re-read the config file?
+
+**Tinydns** serves directly from the compiled data.cdb file. The instant that file is compiled (by tinydns-data), it is moved into place and tinydns is serving from it.
+
+**BIND** rereads the config file when told (rndc reload).
+
+**PowerDNS** has an expiration timer and rechecks if zone files have been updated, and if so, automatically re-reads them.
+
+**NSD** serves from a compiled database (similar to tinydns)
+
+## Can I run the exports on the BIND nameserver?
+
+Yes, but it is not the most secure way of doing so. It requires the BIND nameserver to have database access to the NicTool database on the NicTool Server. If the two systems are on different networks, use stunnel to encrypt the traffic between them.
+
+Then install the NicToolServer package on the BIND nameserver. You don't need Apache or MySQL server on the BIND nameserver, but you will need the mysql client libraries. The configure server/lib/nictoolserver.conf with the correct DSN settings so it can connect to the NicTool Server via MySQL. Configure a BIND export per the normal instructions, making sure that the export directory you specified in the NicTool configuration for that name server is writable by the NicTool export user.
+
