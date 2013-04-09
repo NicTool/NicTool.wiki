@@ -43,6 +43,6 @@ Yes, but it is not the most secure way of doing so. It requires the BIND nameser
 1. Install NicToolServer on the BIND nameserver. You will need the mysql client libraries installed.
 2. Configure nictool/server/lib/nictoolserver.conf with the DSN settings.
 3. Make sure that the export directory (default /etc/namedb/nictool) you specified in the NicTool configuration for that name server is writable by the NicTool export user.
-4. Configure a BIND export per the normal instructions
+4. Configure a [BIND export](Export-to-BIND) per the normal instructions
 
 ***
