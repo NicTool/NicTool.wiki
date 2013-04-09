@@ -12,6 +12,12 @@ NicTool can export to DNS servers running tinydns, BIND, PowerDNS, MaraDNS, and 
 
 ***
 
+### Does NicTool support ___ Resource Records?
+
+NicTool currently supports the following Resource Record types: A, NS, CNAME, SOA, PTR, MX, TXT, AAAA, LOC, SRV, NAPTR, DS, SSHFP, IPSECKEY, RRSIG, NSEC, DSNKEY, NSEC3, NSEC3PARAM, and SPF. 
+
+***
+
 ### How does NicTool simplify DNS?
 
 NicTool provides templates for adding a domain, or group of domains, that all share a common set of records. The NicTool API allows users and admins to perform mass DNS updates without granting extraordinary privileges. All changes made via the API are logged and visible via NicToolClient.
