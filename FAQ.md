@@ -1,10 +1,12 @@
 # Frequently Asked Questions
 
-## What are NicTool's OS requirements?
+### What are NicTool's OS requirements?
 
 NicTool is written in perl. The client can be run on any platform that has perl and a web server. It has been tested under apache and lighttpd. NicToolServer requires MySQL and Apache. NicTool is known to run on Linux, FreeBSD, MacOS X, and other UNIX-like operating systems.
 
-## When does the nameserver re-read the config file?
+***
+
+### When does the nameserver re-read the config file?
 
 **Tinydns** serves directly from the compiled data.cdb file. The instant that file is compiled (by tinydns-data), it is moved into place and tinydns is serving from it.
 
@@ -14,7 +16,9 @@ NicTool is written in perl. The client can be run on any platform that has perl 
 
 **NSD** serves from a compiled database (similar to tinydns)
 
-## Can I run the exports on the BIND nameserver?
+***
+
+### Can I run the exports on the BIND nameserver?
 
 Yes, but it is not the most secure way of doing so. It requires the BIND nameserver to have database access to the NicTool database on the NicTool Server. If the two systems are on different networks, use stunnel to encrypt the traffic between them.
 
