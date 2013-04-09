@@ -38,6 +38,11 @@ NicTool provides templates for adding a domain, or group of domains, that all sh
 
 ### Can I run the exports on the BIND nameserver?
 
-Yes, but it is not the most secure way of doing so. It requires the BIND nameserver to have database access to the NicTool database on the NicTool Server. If the two systems are on different networks, use stunnel to encrypt the traffic between them.
+Yes, but it is not the most secure way of doing so. It requires the BIND nameserver to have database access to the NicTool database on the NicTool Server. If the two systems are on different networks, use stunnel to encrypt the traffic between them. You will need to perform the following steps:
 
-Then install the NicToolServer package on the BIND nameserver. You don't need Apache or MySQL server on the BIND nameserver, but you will need the mysql client libraries. The configure server/lib/nictoolserver.conf with the correct DSN settings so it can connect to the NicTool Server via MySQL. Configure a BIND export per the normal instructions, making sure that the export directory you specified in the NicTool configuration for that name server is writable by the NicTool export user.
+1. Install NicToolServer on the BIND nameserver. You will need the mysql client libraries installed.
+2. Configure nictool/server/lib/nictoolserver.conf with the DSN settings.
+3. Make sure that the export directory (default /etc/namedb/nictool) you specified in the NicTool configuration for that name server is writable by the NicTool export user.
+4. Configure a BIND export per the normal instructions
+
+***
