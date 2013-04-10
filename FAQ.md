@@ -20,7 +20,9 @@ NicTool currently supports the following Resource Record types: A, NS, CNAME, SO
 
 ### How does NicTool simplify DNS?
 
-NicTool provides templates for adding a domain, or group of domains, that all share a common set of records. The NicTool API allows users and admins to perform mass DNS updates without granting extraordinary privileges. All changes made via the API are logged and visible via NicToolClient.
+NicTool provides templates that ease adding a domain, or group of domains, that share a common set of records. The NicTool API allows users and admins to perform mass DNS updates without granting extraordinary privileges. All changes made via the API are logged and visible via NicToolClient.
+
+There are also [BIND zone templates](BIND-zone-file-templates), which do not require adding any zone records to the zones at all!
 
 ***
 
