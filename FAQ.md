@@ -48,3 +48,19 @@ Yes, but it is not the most secure way of doing so. It requires the BIND nameser
 4. Configure a [BIND export](Export-to-BIND) per the normal instructions
 
 ***
+
+### I only have 3 nameservers and they're all the same. Do I have to set up 3 exports?
+
+You could just set up one export. Then, edit the Makefile (that is automatically created in the export directory) and manually insert the extra rsync targets. You would change the entry that looks like this:
+
+    remote: data.cdb
+        rsync -az data.cdb tinydns@10.0.1.1:/usr/local/tinydns-ns1/root/data.cdb
+
+To look more like this:
+
+    remote: data.cdb
+        rsync -az data.cdb tinydns@10.0.1.1:/usr/local/tinydns-ns1/root/data.cdb
+        rsync -az data.cdb tinydns@10.0.1.2:/usr/local/tinydns-ns2/root/data.cdb
+        rsync -az data.cdb tinydns@10.0.1.3:/usr/local/tinydns-ns3/root/data.cdb
+
+***
