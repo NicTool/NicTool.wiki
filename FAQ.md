@@ -3,6 +3,7 @@
 1. [What does NicTool need to run?](#what-does-nictool-need-to-run)
 2. [What DNS servers does NicTool work with?](#what-dns-servers-does-nictool-work-with)
 3. [Does NicTool support ___ Resource Records?](#does-nictool-support-___-resource-records)
+4. [Do I have to set up an export for every nameserver?](FAQ#i-only-have-3-nameservers-and-theyre-all-the-same-do-i-have-to-set-up-3-exports)
 
 ### What does NicTool need to run?
 
@@ -53,7 +54,7 @@ Yes, but it is not the most secure way of doing so. It requires the BIND nameser
 
 ***
 
-### I only have 3 nameservers and they're all the same. Do I have to set up 3 exports?
+### Do I have to set up an export for every nameserver?
 
 You could just set up one export. Then, edit the Makefile (that is automatically created in the export directory) and manually insert the extra rsync targets. You would change the entry that looks like this:
 
