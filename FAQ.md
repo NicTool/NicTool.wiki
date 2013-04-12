@@ -1,9 +1,10 @@
 # Frequently Asked Questions
 
 1. [What does NicTool need to run?](FAQ#what-does-nictool-need-to-run)
-2. [What DNS servers does NicTool work with?](FAQ#what-dns-servers-does-nictool-work-with)
-3. [Does NicTool support ___ Resource Records?](FAQ#does-nictool-support-___-resource-records)
-3. [Can I run the exports on the BIND nameserver?](FAQ#can-i-run-the-exports-on-the-bind-nameserver)
+1. [What DNS servers does NicTool work with?](FAQ#what-dns-servers-does-nictool-work-with)
+2. [Does NicTool support ___ Resource Records?](FAQ#does-nictool-support-___-resource-records)
+2. [Can I run the exports on the BIND nameserver?](FAQ#can-i-run-the-exports-on-the-bind-nameserver)
+3. [When does the nameserver re-read the config file?](FAQ#when-does-the-nameserver-re-read-the-config-file)
 4. [Do I have to set up an export for every nameserver?](FAQ#do-i-have-to-set-up-an-export-for-every-nameserver)
 
 ### What does NicTool need to run?
