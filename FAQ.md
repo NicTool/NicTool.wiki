@@ -3,6 +3,7 @@
 1. [What does NicTool need to run?](FAQ#what-does-nictool-need-to-run)
 2. [What DNS servers does NicTool work with?](FAQ#what-dns-servers-does-nictool-work-with)
 3. [Does NicTool support ___ Resource Records?](FAQ#does-nictool-support-___-resource-records)
+3. [Can I run the exports on the BIND nameserver?](FAQ#can-i-run-the-exports-on-the-bind-nameserver)
 4. [Do I have to set up an export for every nameserver?](FAQ#do-i-have-to-set-up-an-export-for-every-nameserver)
 
 ### What does NicTool need to run?
