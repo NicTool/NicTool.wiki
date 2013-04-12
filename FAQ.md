@@ -1,6 +1,10 @@
 # Frequently Asked Questions
 
-### What are NicTool's OS requirements?
+1. [What does NicTool need to run?](#what-does-nictool-need-to-run)
+2. [What DNS servers does NicTool work with?](#what-dns-servers-does-nictool-work-with)
+3. [Does NicTool support ___ Resource Records?](#does-nictool-support-___-resource-records)
+
+### What does NicTool need to run?
 
 NicTool is written in perl. The client can be run on any platform that has perl and a web server. It has been tested under apache and lighttpd. NicToolServer requires MySQL and Apache. NicTool is known to run on Linux, FreeBSD, MacOS X, and other UNIX-like operating systems.
 
