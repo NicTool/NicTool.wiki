@@ -2,11 +2,12 @@
 
 1. [What does NicTool need to run?](FAQ#what-does-nictool-need-to-run)
 1. [What DNS servers does NicTool work with?](FAQ#what-dns-servers-does-nictool-work-with)
-2. [Does NicTool support ___ Resource Records?](FAQ#does-nictool-support-___-resource-records)
-3. [How does NicTool simplify DNS?](FAQ#how-does-nictool-simplify-dns)
-2. [Can I run the exports on the BIND nameserver?](FAQ#can-i-run-the-exports-on-the-bind-nameserver)
-3. [When does the nameserver re-read the config file?](FAQ#when-does-the-nameserver-re-read-the-config-file)
-4. [Do I have to set up an export for every nameserver?](FAQ#do-i-have-to-set-up-an-export-for-every-nameserver)
+1. [What Resource Records does NicTool support?](FAQ#what-resource-records-does-nictool-support)
+1. [How does NicTool simplify DNS?](FAQ#how-does-nictool-simplify-dns)
+1. [Can I run the exports on the BIND nameserver?](FAQ#can-i-run-the-exports-on-the-bind-nameserver)
+1. [When does the nameserver re-read the config file?](FAQ#when-does-the-nameserver-re-read-the-config-file)
+1. [Do I have to set up an export for every nameserver?](FAQ#do-i-have-to-set-up-an-export-for-every-nameserver)
+1. [Can I specify a BIND zone template for each zone?](FAQ#can-i-specify-a-bind-zone-template-for-each-zone)
 
 *** 
 
@@ -22,7 +23,7 @@ NicTool can export to DNS servers running tinydns, BIND, PowerDNS, MaraDNS, and 
 
 ***
 
-### Does NicTool support ___ Resource Records?
+### What Resource Records does NicTool support?
 
 NicTool currently supports the following Resource Record types: A, NS, CNAME, SOA, PTR, MX, TXT, AAAA, LOC, SRV, NAPTR, DS, SSHFP, IPSECKEY, RRSIG, NSEC, DSNKEY, NSEC3, NSEC3PARAM, and SPF. 
 
@@ -32,7 +33,11 @@ NicTool currently supports the following Resource Record types: A, NS, CNAME, SO
 
 NicTool provides templates that ease adding a domain, or group of domains, that share a common set of records. The NicTool API allows users and admins to perform mass DNS updates without granting extraordinary privileges. All changes made via the API are logged and visible via NicToolClient.
 
-There are also [BIND zone templates](BIND-zone-file-templates), which do not require adding any zone records to the zones at all!
+You don't need to add or maintain NS records for your zones. NS records are automatically generated for every NS a zone is published to. SOA record creation is completely automated as well.
+
+NicTool provides web forms that simplify DNS data entry. Sure, everyone that manages DNS frequently knows that 86,400 seconds is one day, but NicTool also provides handy popups with commonly used values. This is especially handy if one doesn't remember whether 1 or 2 is the correct value for a DSA fingerprint in an SSHFP record.
+
+There are also [BIND zone templates](BIND-zone-file-templates), which make it very easy to include zone specific information within the BIND configuration file.
 
 ***
 
@@ -72,5 +77,11 @@ To look more like this:
         rsync -az data.cdb tinydns@10.0.1.1:/usr/local/tinydns-ns1/root/data.cdb
         rsync -az data.cdb tinydns@10.0.1.2:/usr/local/tinydns-ns2/root/data.cdb
         rsync -az data.cdb tinydns@10.0.1.3:/usr/local/tinydns-ns3/root/data.cdb
+
+***
+
+### Can I specify a BIND zone template for each zone?
+
+Yes, see the article on [[BIND zone file templates]]
 
 ***
