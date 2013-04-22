@@ -11,3 +11,10 @@
 3. PowerDNS [Bind zone files backend](http://doc.powerdns.com/html/bindbackend.html)
 
     NicTool also supports PowerDNS via PowerDNS's BIND backend. Just follow the instructions for [[Export to BIND]] and when you get to the Makefile editing portion, uncomment the entries for PowerDNS instead.
+
+
+***
+
+# Admin Adventures with NicTool and PowerDNS
+
+Arthur Gouros: http://arthurguru.users.sourceforge.net/blog/pdns.html
