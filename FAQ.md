@@ -8,6 +8,7 @@
 1. [When does the nameserver re-read the config file?](FAQ#when-does-the-nameserver-re-read-the-config-file)
 1. [Do I have to set up an export for every nameserver?](FAQ#do-i-have-to-set-up-an-export-for-every-nameserver)
 1. [Can I specify a BIND zone template for each zone?](FAQ#can-i-specify-a-bind-zone-template-for-each-zone)
+1. [Does NicTool support locations or views?](FAQ#does-nictool-support-locations-or-views)
 
 *** 
 
@@ -83,5 +84,15 @@ To look more like this:
 ### Can I specify a BIND zone template for each zone?
 
 Yes, see the article on [[BIND zone file templates]]
+
+***
+
+### Does NicTool support locations or views?
+
+Almost.
+
+See [this post](https://www.tnpi.net/support/forums/index.php/topic,1004.msg2814.html) on the support forums.
+
+Support exists for exporting tinydns locations in the database and export scripts. That support still needs to be added to NicToolServer and NicToolClient. 
 
 ***
