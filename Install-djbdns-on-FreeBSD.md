@@ -1,4 +1,3 @@
-
 # Update the FreeBSD ports tree
 
     portsnap fetch update
@@ -12,7 +11,7 @@ Installing djbdns will also automatically install ucspi-tcp and daemontools.
 
 # Enable svscan
 
-    echo "svscan_enable=\"YES\"" >> /etc/rc.conf
+    echo "svscan_enable=YES" >> /etc/rc.conf
     mkdir /var/service
     ln -s /var/service /service
     service svscan start
