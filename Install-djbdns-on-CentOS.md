@@ -19,3 +19,8 @@
     cd ../djbdns-1.05
     echo gcc -O2 -include /usr/include/errno.h > conf-cc
     make setup check
+
+    adduser tinydns
+    tinydns-conf tinydns tinydns /usr/local/tinydns-nsN IP
+    axfrdns-conf tinydns tinydns /usr/local/axfrdns-nsN /usr/local/tinydns-nsN IP
+
