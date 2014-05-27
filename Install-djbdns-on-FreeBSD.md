@@ -18,4 +18,4 @@ Installing djbdns will also automatically install ucspi-tcp and daemontools.
 
 # Additional config information
 
-    [http://www.tnpi.net/internet/dns/djbdns-freebsd.shtml](http://www.tnpi.net/internet/dns/djbdns-freebsd.shtml)
+[http://www.tnpi.net/internet/dns/djbdns-freebsd.shtml](http://www.tnpi.net/internet/dns/djbdns-freebsd.shtml)
