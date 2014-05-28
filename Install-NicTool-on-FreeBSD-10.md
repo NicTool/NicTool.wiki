@@ -26,4 +26,21 @@
     cd /usr/local/nictool/server/sql
     perl create_tables.pl
 
-# 
+# configure nictoolserver.conf
+
+Make sure the database settings are the same as what you defined in create_tables.pl
+
+    vi /usr/local/nictool/server/lib/nictoolserver.conf
+
+# configure apache
+
+    echo 'apache22_enable="YES"' >> /etc/rc.conf
+    vim /usr/local/etc/apache22/httpd.conf (disable mod_unique, enable perl_module)
+
+## install a self-signed SSL certificate
+
+    mkdir /etc/ssl/certs /etc/ssl/private
+    chmod o-r /etc/ssl/private
+    openssl req -x509 -nodes -days 2190 -newkey rsa:2048 -keyout /etc/ssl/private/server.key -out /etc/ssl/certs/server.crt
+    fetch -o /usr/local/etc/apache22/Includes/nictool.conf  http://www.nictool.com/download/nictool.conf
+    service apache22 start
