@@ -1,7 +1,6 @@
-
 When installing NicTool on CentOS, especially a minimal install, it's necessary to manually install a few dependencies first. Run these commands, and then continue with the normal NicTool install instructions.
 
-    install mysql mysql-server mysql-devel
+    yum install mysql mysql-server mysql-devel
     chkconfig mysqld on
     service mysqld start
 
