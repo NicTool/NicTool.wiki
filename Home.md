@@ -20,6 +20,6 @@
 ### Installing djbdns
 
 * [FreeBSD](Install djbdns on FreeBSD)
-* [CentOS](Install djbdns on CentOS).
+* [CentOS](Install djbdns on CentOS)
 
 More content is migrating in this direction.
