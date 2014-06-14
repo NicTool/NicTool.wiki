@@ -8,3 +8,10 @@
 
 * [FreeBSD](Install djbdns on FreeBSD)
 * [CentOS](Install djbdns on CentOS)
+
+## Publish to
+
+* [tinydns](Export-to-tinydns)
+* [BIND](Export to BIND)
+* [PowerDNS](Export to PowerDNS)
+* [DynECT](Export to DynECT Managed DNS)
