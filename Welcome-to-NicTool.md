@@ -1,5 +1,3 @@
-Welcome to the NicTool wiki!
-
 ### Support
 
 * [FAQ](wiki/FAQ)
