@@ -13,13 +13,13 @@
 
 ### Publishing DNS data to:
 
-* [tinydns](wiki/Export-to-tinydns)
-* [BIND](wiki/Export to BIND)
-* [PowerDNS](wiki/Export to PowerDNS)
+* [tinydns](Export-to-tinydns)
+* [BIND](Export to BIND)
+* [PowerDNS](Export to PowerDNS)
 
 ### Installing djbdns
 
-* [FreeBSD](wiki/Install djbdns on FreeBSD)
-* [CentOS](wiki/Install djbdns on CentOS).
+* [FreeBSD](Install djbdns on FreeBSD)
+* [CentOS](Install djbdns on CentOS).
 
 More content is migrating in this direction.
