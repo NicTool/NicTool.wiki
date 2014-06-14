@@ -13,7 +13,7 @@
 
 ### Publishing DNS data to:
 
-* [tinydns](wiki/Export to tinydns)
+* [tinydns](wiki/Export-to-tinydns)
 * [BIND](wiki/Export to BIND)
 * [PowerDNS](wiki/Export to PowerDNS)
 
