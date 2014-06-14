@@ -1,9 +1,6 @@
-## Support
+### Support
 
-* [FAQ](FAQ)
-* [Message Board](http://www.tnpi.net/support/forums/index.php/board,10.0.html)
-* [Email list](http://www.nictool.com/support/)
-* [Commercial support](http://www.tnpi.net/cart/index.php/categories/nictool)
+Options: [FAQ](FAQ), [Message Board](http://www.tnpi.net/support/forums/index.php/board,10.0.html), [Email list](http://www.nictool.com/support/), and [Commercial support](http://www.tnpi.net/cart/index.php/categories/nictool)
 
 ## Install NicTool
 
