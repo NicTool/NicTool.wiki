@@ -13,7 +13,7 @@
 * [PowerDNS](Export to PowerDNS)
 * [DynECT](Export to DynECT Managed DNS)
 
-### Support
+## Support
 * [FAQ](FAQ)
 * [Message Board](http://www.tnpi.net/support/forums/index.php/board,10.0.html)
 * [Email list](http://www.nictool.com/support/)
