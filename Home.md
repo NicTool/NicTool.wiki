@@ -24,4 +24,4 @@ A NicTool installation is comprised of:
 * NicTool Server wants to be rewritten in Go or Node.js
 * NicTool Client wants to be rewritten as a JS web app (this is slowly happening)
 * deprecate SOAP and XML/RPC with AJAX API
-* ANSI SQL, compatible with MySQL, Postgres, SQLite, etc.
+* ANSI SQL, compatible with MySQL, Postgres, SQLite, etc. (work in progress)
