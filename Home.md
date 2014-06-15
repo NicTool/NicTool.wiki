@@ -15,14 +15,11 @@ A NicTool installation is comprised of:
     * Apache + mod_perl
     * MySQL
 * NicTool Export: publish DNS data to Nameservers and DNS services (Dyn)
-* NicTool Import: import DNS data into NicTool from [BIND](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Import/BIND.pm) or [tinydns](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Import/tinydns.pm)
+* NicTool Import: [import](https://github.com/msimerson/NicTool/blob/master/server/bin/nt_import.pl) DNS data into NicTool from [BIND](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Import/BIND.pm) or [tinydns](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Import/tinydns.pm)
 * Nameserver(s):  BIND, tinydns, PowerDNS, MaraDNS, NSD, Knot DNS, and DynECT.
 
 On [FreeBSD 10](Install NicTool on FreeBSD 10), [CentOS](Install NicTool on CentOS), and everywhere else: [NicToolServer](http://www.nictool.com/docs/server/install.shtml) and [NicToolClient](http://www.nictool.com/docs/client/install.shtml)
 
-### Import
-
-NicTool includes an [import script](https://github.com/msimerson/NicTool/blob/master/server/bin/nt_import.pl). 
 
 ## Exports
 
