@@ -8,9 +8,13 @@ Instructions are available for installing djbdns on [FreeBSD](Install-djbdns-on-
 
 On the DNS server(s), create a user account for the tinydns DNS server, and then create the services, substituting the user and group names you just created:
 
-    pw user add $tinydns_user -m
-    tinydns-conf $tinydns_user $tinydns_group /usr/local/tinydns-ns1 10.0.0.1
-    axfrdns-conf $tinydns_user $tinydns_group /usr/local/axfrdns-ns1 /usr/local/tinydns-ns1 10.0.0.1
+    sh
+    export TINYUSER=tinydns
+    export TINYGROUP=bind
+    export TINYIP=10.0.0.1
+    pw user add $TINYUSER -m
+    tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns-ns1 $TINYIP
+    axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns-ns1 /usr/local/tinydns-ns1 $TINYIP
 
 ## start up tinydns & axfrdns
 
