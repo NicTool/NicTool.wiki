@@ -1,6 +1,6 @@
 ## Install NicTool
-* [NicToolServer](Install-NicToolServer)
-* [NicToolClient](http://www.nictool.com/docs/client/install.shtml)
+* [NicTool Server](Install-NicToolServer)
+* [NicTool Client](http://www.nictool.com/docs/client/install.shtml)
 * [FreeBSD 10](Install NicTool on FreeBSD 10) 
 * [CentOS](Install NicTool on CentOS)
 
