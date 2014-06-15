@@ -14,8 +14,8 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
     export TINYIP=10.0.0.1
     export TINYNAME=ns1.example.com
     pw user add $TINYUSER -m
-    tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns-$TINYNAME $TINYIP
-    axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns-$TINYNAME /usr/local/tinydns-$TINYNAME $TINYIP
+    tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns/$TINYNAME $TINYIP
+    axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns/$TINYNAME /usr/local/tinydns/$TINYNAME $TINYIP
 
 ### start up tinydns & axfrdns
 
