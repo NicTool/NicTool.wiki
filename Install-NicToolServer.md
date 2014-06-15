@@ -17,12 +17,12 @@ NicTool requires that Apache and mod_perl be installed.
 
 The nt_install_deps.pl script will attempt to install the required perl modules via yum (CentOS/RedHat/Fedora), packages (FreeBSD), ports (FreeBSD), and finally CPAN (everything else).
 
-### Install the perl modules:
+### Install the NicTool Server:
 
     perl Makefile.PL
     make install clean
 
-### Move the distribution to our DocumentRoot:
+### Move the distribution to DocumentRoot:
 
     mkdir -p /usr/local/nictool
     mv ../NicToolServer-X.XX /usr/local/nictool/server
