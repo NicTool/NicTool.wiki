@@ -4,7 +4,7 @@ Djbdns needs to be installed on the NicTool server and on each DNS server. No pa
 
 Instructions are available for installing djbdns on [FreeBSD](Install-djbdns-on-FreeBSD) and [CentOS](Install-djbdns-on-CentOS).
 
-# Create the tinydns service
+## Create the tinydns service
 
 On the DNS server(s), create a user account for the tinydns DNS server, and then create the services, substituting the user and group names you just created:
 
@@ -16,12 +16,12 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
     tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns-ns1 $TINYIP
     axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns-ns1 /usr/local/tinydns-ns1 $TINYIP
 
-## start up tinydns & axfrdns
+### start up tinydns & axfrdns
 
     ln -s /usr/local/tinydns/ns1 /service
     ln -s /usr/local/axfrdns/ns1 /service
 
-## enable TCP support in axfrdns
+### enable TCP support in axfrdns
 
     cd /usr/local/axfrdns/ns1
     cat > tcp <<EOTCP
@@ -32,7 +32,7 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
 
 ***
 
-# Set up NicTool export
+## Set up NicTool export
 
 On the NicTool server, create a system user for the NicTool export process to run as. Then, log into the nt_user account, generate SSH keys, and install the public key in tinydns@ns1:.ssh/authorized_keys. 
 
@@ -53,7 +53,7 @@ Test by making an SSH connection from nt_export user account on the NicTool serv
 
 You'll be prompted to accept the remote servers host key. You should then be logged in successfully. This must work in order for updates to happen automatically.
 
-# Create the NicTool export
+## Create the NicTool export
 
     mkdir -p /usr/local/nictool/ns1
     cd /usr/local/nictool/ns1
@@ -70,6 +70,6 @@ The nt_export.pl script will also leave behind a 'run' file in the export direct
      Ctrl-C (cancel)
      vim run (uncomment the 'run' entry for the desired deployment model)
 
-# Start the NicTool export service
+## Start the NicTool export service
 
      ln -s /usr/local/nictool/ns1 /service
