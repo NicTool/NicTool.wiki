@@ -2,7 +2,7 @@ NOTE: more specific instructions are available for [FreeBSD 10](https://github.c
 
 ### Download the latest release
 
-A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloads). Log in and you'll have access to the latest releases.
+A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloads). Log in for access to the latest releases.
 
 ### Expand the sources:
 
