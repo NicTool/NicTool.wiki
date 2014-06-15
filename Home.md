@@ -8,15 +8,7 @@
 * [CentOS](Install NicTool on CentOS)
 * Everything else: [NicToolServer](http://www.nictool.com/docs/server/install.shtml) and [NicToolClient](http://www.nictool.com/docs/client/install.shtml)
 
-## [Publish DNS data](Exports) to:
+## [Exports](Exports)
 
-* [tinydns](Export-to-tinydns)
-* [BIND](Export to BIND)
-* [PowerDNS](Export to PowerDNS)
-
-### Install djbdns
-
-* [FreeBSD](Install djbdns on FreeBSD)
-* [CentOS](Install djbdns on CentOS)
 
 More content is migrating in this direction.
