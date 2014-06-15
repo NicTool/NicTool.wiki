@@ -5,8 +5,8 @@
 * on [CentOS](Install NicTool on CentOS)
 
 ## Install djbdns
-* [FreeBSD](Install djbdns on FreeBSD)
-* [CentOS](Install djbdns on CentOS)
+* on [FreeBSD](Install djbdns on FreeBSD)
+* on [CentOS](Install djbdns on CentOS)
 
 ## Publish to
 * [tinydns](Export-to-tinydns)
