@@ -17,7 +17,7 @@ If a set of DNS data is not rigorously cleansed, there's a very good chance that
 
 ### NS aesthetics
 
-Dyn publishes its own nameserver names in the responses it serves. This may not be what you desire or expect. This is best illustrated by example. I have an existing set of nameservers: ns1, ns2, and ns3.cadillac.net. While authoring the Dyn export module, I added a fourth NS to the mix: ns4.cadillac.net. Because there are 4 NS records attached to my Dyn account (ns1-4.p12.dynect.net), I set up four A records (and two AAAA records) for ns4.cadillac.net, as can be seen here:
+Dyn publishes its own nameserver names in the responses it serves. This may not be what you desire or expect. I'll explain by example. I have an existing set of nameservers: ns1, ns2, and ns3.cadillac.net. While authoring the Dyn export module, I added a fourth: ns4.cadillac.net. Because there are 4 NS records attached to my Dyn account (ns1-4.p12.dynect.net), I set up four A records (and two AAAA records) for ns4.cadillac.net, as can be seen here:
 
     $ dig ns4.cadillac.net. @ns1.cadillac.net. +short A
     208.78.70.12
@@ -28,3 +28,32 @@ Dyn publishes its own nameserver names in the responses it serves. This may not 
     2001:500:90:1::12
     2001:500:94:1::12
 
+Then I updated simerson.net to also publish to ns4.cadillac.net, as you can see here:
+
+    $ dig simerson.net. @ns1.cadillac.net. +short NS
+    ns1.cadillac.net.
+    ns2.cadillac.net.
+    ns3.cadillac.net.
+    ns4.cadillac.net.
+
+Notice that query was sent to one of my self-hosted nameservers. Notice the difference when I send the same query to the Dyn hosted nameservers:
+
+    $ dig simerson.net. @ns4.cadillac.net. +short NS
+    ns3.p12.dynect.net.
+    ns4.p12.dynect.net.
+    ns1.p12.dynect.net.
+    ns2.p12.dynect.net.
+
+The reason for that appearance is that when domains are added via the DynECT API, the NS records are stripped and Dyn inserts the Dyn nameservers associated with the account. Since I want my NS records to appear as well, I have to make 4 additional API calls to add them back. Then DNS answers from Dyn look like this:
+
+    $ dig simerson.net. @ns4.cadillac.net. +short NS
+    ns3.p12.dynect.net.
+    ns4.p12.dynect.net.
+    ns1.p12.dynect.net.
+    ns1.cadillac.net.
+    ns2.cadillac.net.
+    ns3.cadillac.net.
+    ns4.cadillac.net.
+    ns2.p12.dynect.net.
+
+If I were particularly concerned about the appearance and/or branding of my DNS, I might prefer that only my domain name(s) show in the NS results. This seems not to be possible, as attempts to achieve [delete the Dyn branded NS records](https://help.dynect.net/delete-ns-records-api/) are met with "delete: Cannot delete service NS record" errors. 
