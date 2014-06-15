@@ -23,7 +23,7 @@ This is almost always The Right Thing. But what about those 150 domains that fai
 
 If a set of DNS data is not rigorously cleansed, there's a very good chance that domains in the set have been transferred away. While this poses no problems on self-hosted DNS, those domains may fail to export to Dyn if the transferred domains receiver also hosts their DNS on Dyn.
 
-If data are left in this state, the quantity of spurious errors in the export logs will mask any legitimate ones that need attention. The only proper solution is to cleanse the DNS data. A suggested method is to perform a DNS trace (see *[drill -T](http://www.nlnetlabs.nl/projects/ldns/)*) for each domain. If results do not contain your nameservers, it's likely time to purge the domain.
+If data are left in this state, the quantity of spurious errors in the export logs will mask any legitimate errors that need attention. The only proper solution is to cleanse the DNS data. A suggested method is to perform a DNS trace (see *[drill -T](http://www.nlnetlabs.nl/projects/ldns/)*) for each domain. If results do not contain your nameservers, it's likely time to purge the domain.
 
 ### NS aesthetics
 
