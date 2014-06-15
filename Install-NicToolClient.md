@@ -1,3 +1,5 @@
+NOTE: more specific instructions are available for [FreeBSD 10](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20FreeBSD%2010) and [CentOS](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20CentOS).
+
 ### Download the latest release
 
 A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloads). Log in for access to the latest releases. NicTool Client and Server are in the NicTool-2.NN.tar.gz bundle.
