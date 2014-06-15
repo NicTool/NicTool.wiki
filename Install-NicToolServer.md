@@ -2,11 +2,11 @@ NOTE: more specific instructions are available for [FreeBSD 10](https://github.c
 
 ### Download the latest release
 
-A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloads). Log in for access to the latest releases.
+A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloads). Log in for access to the latest releases. NicTool Client and Server are in the NicTool-2.NN.tar.gz bundle.
 
 ### Expand the sources:
 
-    tar -xzf NicTool-2.??.tar.gz
+    tar -xzf NicToolServer-2.??.tar.gz
 
 ### Install dependencies
 
