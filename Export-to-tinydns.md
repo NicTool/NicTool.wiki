@@ -12,19 +12,19 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
     export TINYUSER=tinydns
     export TINYGROUP=bind
     export TINYIP=10.0.0.1
-    export TINYNAME=ns1.example.com
+    export NSNAME=ns1.example.com
     pw user add $TINYUSER -m
-    tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns/$TINYNAME $TINYIP
-    axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns/$TINYNAME /usr/local/tinydns/$TINYNAME $TINYIP
+    tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns/$NSNAME $TINYIP
+    axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns/$NSNAME /usr/local/tinydns/$NSNAME $TINYIP
 
 ### start up tinydns & axfrdns
 
-    ln -s /usr/local/tinydns/$TINYNAME /service
-    ln -s /usr/local/axfrdns/$TINYNAME /service
+    ln -s /usr/local/tinydns/$NSNAME /service
+    ln -s /usr/local/axfrdns/$NSNAME /service
 
 ### enable TCP support in axfrdns
 
-    cd /usr/local/axfrdns/$TINYNAME
+    cd /usr/local/axfrdns/$NSNAME
     cat > tcp <<EOTCP
     :allow,AXFR=""
     :deny
@@ -50,15 +50,15 @@ Copy the contents of the SSH public key and paste it into the tinydns users auth
 Test by making an SSH connection from nt_export user account on the NicTool server to the tinydns account on the DNS server.
 
     su - nt_export
-    ssh tinydns_user@$TINYNAME
+    ssh tinydns_user@$NSNAME
 
 You'll be prompted to accept the remote servers host key. You should then be logged in successfully. This must work in order for updates to happen automatically.
 
 ## Create the NicTool export
 
-    mkdir -p /usr/local/nictool/$TINYNAME
-    cd /usr/local/nictool/$TINYNAME
-    chown nt_export ../$TINYNAME
+    mkdir -p /usr/local/nictool/$NSNAME
+    cd /usr/local/nictool/$NSNAME
+    chown nt_export ../$NSNAME
     ln -s ../server/bin/nt_export.pl .
     setuidgid nt_export ./nt_export.pl
     setuidgid nt_export ./nt_export.pl -nsid N
@@ -73,4 +73,4 @@ The nt_export.pl script will also leave behind a 'run' file in the export direct
 
 ## Start the NicTool export service
 
-     ln -s /usr/local/nictool/$TINYNAME /service
+     ln -s /usr/local/nictool/$NSNAME /service
