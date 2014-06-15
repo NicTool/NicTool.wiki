@@ -17,11 +17,6 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
     tinydns-conf $TINYUSER $TINYGROUP /usr/local/tinydns/$NSNAME $TINYIP
     axfrdns-conf $TINYUSER $TINYGROUP /usr/local/axfrdns/$NSNAME /usr/local/tinydns/$NSNAME $TINYIP
 
-### start up tinydns & axfrdns
-
-    ln -s /usr/local/tinydns/$NSNAME /service
-    ln -s /usr/local/axfrdns/$NSNAME /service
-
 ### enable TCP support in axfrdns
 
     cd /usr/local/axfrdns/$NSNAME
@@ -30,6 +25,11 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
     :deny
     EOTCP
     make
+
+### start up tinydns & axfrdns
+
+    ln -s /usr/local/tinydns/$NSNAME /service
+    ln -s /usr/local/axfrdns/$NSNAME /service
 
 ***
 
