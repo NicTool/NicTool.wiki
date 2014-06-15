@@ -4,6 +4,8 @@
 
 # Install NicTool Server & Client
 
+Download the latest version of NicTool from the tnpi.net store and copy it to your home directory on the server. Then:
+
     mkdir /usr/local/nictool && cd /usr/local/nictool
     tar -xzf ~/NicTool.tar.gz
     tar -xzf server/NicToolServer-2.??.tar.gz
