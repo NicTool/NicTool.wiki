@@ -1,18 +1,18 @@
 ## Install NicTool
 * [NicTool Server](Install-NicToolServer)
 * [NicTool Client](http://www.nictool.com/docs/client/install.shtml)
-* on [FreeBSD 10](Install NicTool on FreeBSD 10) 
-* on [CentOS](Install NicTool on CentOS)
+* on [FreeBSD 10](Install-NicTool-on-FreeBSD-10) 
+* on [CentOS](Install-NicTool-on-CentOS)
 
 ## Install djbdns
-* on [FreeBSD](Install djbdns on FreeBSD)
-* on [CentOS](Install djbdns on CentOS)
+* on [FreeBSD](Install-djbdns-on-FreeBSD)
+* on [CentOS](Install-djbdns-on-CentOS)
 
 ## Publish to
 * [tinydns](Export-to-tinydns)
-* [BIND](Export to BIND)
-* [PowerDNS](Export to PowerDNS)
-* [DynECT](Export to DynECT Managed DNS)
+* [BIND](Export-to-BIND)
+* [PowerDNS](Export-to-PowerDNS)
+* [DynECT](Export-to-DynECT-Managed-DNS)
 
 ## Support
 * [FAQ](FAQ)
