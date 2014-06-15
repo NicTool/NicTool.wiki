@@ -17,7 +17,7 @@ Exports are per-nameserver, periodic, and incremental. During any given export r
 2. 10,000 domains, 5 changes, 5 exported
 3. 10,005 domains, 10 changes, 10 exported
 
-This is almost always The Right Thing. But what about those 150 domains that failed to import during export run #1? Not exporting them on subsequent exports is probably correct for most of them. But what about the rest? Until they are 'changed,' they will not attempt publishing to Dyn again. At this time, there is insufficient operational experience to handle this issue in an automated fashion.
+This is almost always The Right Thing. But what about those 150 domains that failed to import during export run #1? Not exporting them on subsequent exports is probably correct for most of them. But what about the rest? Until they are 'changed,' they will not attempt publishing to Dyn again. At this time, there is insufficient operational experience to handle those errors in an automated fashion. Parse the logs, examine each one, and then adjust accordingly (see also: Data Hygiene).
 
 ### Data Hygiene
 
