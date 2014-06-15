@@ -21,6 +21,6 @@ A NicTool installation is comprised of:
 
 ### Future Plans
 
-* NicToolServer wants to be rewritten in Go or Node.js
-* AJAX API that deprecates both SOAP and XML/RPC
-* NicToolClient completely replaced by a JS webapp
+* NicTool Server wants to be rewritten in Go or Node.js
+* NicTool Client wants to be rewritten as a JS web app (this is slowly happening)
+* deprecate SOAP and XML/RPC with AJAX API
