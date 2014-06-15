@@ -16,8 +16,8 @@ A NicTool installation is comprised of:
     * MySQL
 * NicTool Import: [import](https://github.com/msimerson/NicTool/blob/master/server/bin/nt_import.pl) DNS data into NicTool from [BIND](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Import/BIND.pm) or [tinydns](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Import/tinydns.pm)
 * NicTool Export: publish DNS data to Nameservers and DNS services (Dyn)
-    * Nameserver(s): [tinydns](Export-to-tinydns), [BIND](Export to BIND), [PowerDNS](Export%20to%20PowerDNS), [NSD](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/NSD.pm), [MaraDNS](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/MaraDNS.pm), and Knot DNS.
-    * DNS services: [DynECT](Export%20to%20DynECT%20Managed%20DNS)
+    * Nameserver(s): [tinydns](Export-to-tinydns), [BIND](Export-to-BIND), [PowerDNS](Export-to-PowerDNS), [NSD](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/NSD.pm), [MaraDNS](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/MaraDNS.pm), and Knot DNS.
+    * DNS services: [DynECT](Export-to-DynECT-Managed-DNS)
 
 ### Future Plans
 
