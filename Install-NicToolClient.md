@@ -6,7 +6,7 @@ A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloa
 
 ### Expand the archive
 
-   tar -xzf NicToolClient-X.XX.tar.gz
+    tar -xzf NicToolClient-2.??.tar.gz
 
 ### Install the perl modules:
 
