@@ -29,7 +29,7 @@ The nt_install_deps.pl script will attempt to install the required perl modules 
 
 ### Configure Apache
 
-This will vary from system to system, and dependent on your OS. A typical configuration for use with Apache 2 listening on localhost is presented. If NicTool Client is running on a seperate server, change the vhost to listen on an external IP address. Make these additions to httpd.conf:
+This will vary from system to system, and dependent on your OS. A typical configuration for use with Apache 2 listening on localhost is presented. If NicTool Client is running on a separate server, change the vhost to listen on an external IP address. Make these additions to httpd.conf:
 
     <IfDefine !MODPERL2> 
        PerlFreshRestart On
