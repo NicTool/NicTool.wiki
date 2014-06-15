@@ -4,12 +4,7 @@
 
 ## Install from Ports
 
-### Update the FreeBSD ports tree
-
-    portsnap fetch update
-
-### Install djbdns
-
+    portsnap fetch update || portsnap extract
     make -C /usr/ports/dns/djbdns install clean
     make -C /usr/ports/net/rsync install clean
 
