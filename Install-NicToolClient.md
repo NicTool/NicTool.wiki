@@ -16,7 +16,7 @@ A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloa
 
 ### Move the distribution to DocumentRoot:
 
-    mv NicToolClient-X.XX /usr/local/nictool/client
+    mv NicToolClient-2.?? /usr/local/nictool/client
 
 ### Configure Apache
 
@@ -30,7 +30,7 @@ This will vary dependent on your OS and Apache version. A typical configuration 
         Redirect / https://dns.example.net/
     </VirtualHost>
     
-    <VirtualHost 207.89.154.94:443>
+    <VirtualHost NNN.NNN.NNN.NNN:443>
         ServerName dns.example.net
         Alias /images/ "/usr/local/nictool/client/htdocs/images/"
         DocumentRoot /usr/local/nictool/client/htdocs
