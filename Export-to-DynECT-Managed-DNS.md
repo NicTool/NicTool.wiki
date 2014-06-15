@@ -67,3 +67,7 @@ The reason for that appearance is that when domains are added via the DynECT API
     ns2.p12.dynect.net.
 
 If I were concerned about the appearance and/or branding of my DNS, I might prefer that only my domain name(s) show in the NS results. Attempts to achieve that result by [deleting the Dyn branded NS records](https://help.dynect.net/delete-ns-records-api/) are met with "delete: Cannot delete service NS record" errors. 
+
+### Dual Stack (IPv4 & IPv6)
+
+If the server making the connections to the [DynECT Managed DNS API](https://help.dynect.net/dns-api-knowledge-base/) is dual stack and alternates between IPv4 and IPv6, the API will only accept the session token in requests from the protocol that initiated the session. If the client OS alternates between the two, a portion of API requests will fail. Since the NicTool export doesn't choose which protocol to use (and can't, without skipping SSL hostname validation), this issue can only be worked around by using only IPv4 or only IPv6.
