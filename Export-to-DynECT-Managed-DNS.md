@@ -70,4 +70,10 @@ If I were concerned about the appearance and/or branding of my DNS, I might pref
 
 ### Dual Stack (IPv4 & IPv6)
 
-If the server making the connections to the [DynECT Managed DNS API](https://help.dynect.net/dns-api-knowledge-base/) is dual stack and alternates between IPv4 and IPv6, the API will only accept the session token in requests from the protocol that initiated the session. If the client OS alternates between the two, a portion of API requests will fail. Since the NicTool export doesn't choose which protocol to use (and can't, without skipping SSL hostname validation), this issue can only be worked around by using only IPv4 or only IPv6. This bug was reported on June 3, 2014. 
+If the server making the connections to the [DynECT Managed DNS API](https://help.dynect.net/dns-api-knowledge-base/) is dual stack and alternates between IPv4 and IPv6, the API will only accept the session token in requests from the protocol that initiated the session. If the client OS alternates between the two, a portion of API requests will fail. Since the NicTool export doesn't choose which protocol to use (and can't, without skipping SSL hostname validation), this issue can only be worked around by using only IPv4 or only IPv6. This bug was reported on June 3, 2014.
+
+### Import Method
+
+The Dyn API exposes methods for managing zone records. I could have written methods that compared the zone records in NicTool against the records at Dyn, and then pushed the changes to Dyn. I actually started down this path, but quickly realized that while this would have resulted in smaller change sets, it would have required many more API requests.
+
+Instead, if a zone has changed in NicTool, at export time it is deleted at Dyn and uploaded anew. Most zones are very small so any increase in bytes transferred is worth the reduction in API requests.
