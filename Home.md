@@ -9,6 +9,7 @@
 A NicTool installation is comprised of:
 
 * NicTool Client: a CGI application, visible in your web browser
+    * Apache / lighttpd / nginx
 * NicTool API: libraries for managing DNS data programmatically
 * NicTool Server: a SOAP service that the Client and API access.
     * Apache + mod_perl
