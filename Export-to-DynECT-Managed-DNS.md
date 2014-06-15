@@ -1,6 +1,6 @@
 ### Nameserver Setup
 
-To use the DynECT export, one needs a DynECT account. In the NicTool web interface, in the Nameserver edit screen, enter the three login credentials (Customer:Username:Password) into the Remote Login field, separated by colons.
+To use the [DynECT export](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/DynECT.pm), one needs a DynECT account. In the NicTool web interface, in the Nameserver edit screen, enter the three login credentials (Customer:Username:Password) into the Remote Login field, separated by colons.
 
 ### Differences
 
