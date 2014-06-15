@@ -9,7 +9,15 @@ Every other type of NicTool export expects that the entire export will succeed o
 1. The domain already exists in another Dyn customer's account.
 2. ...fill this in as experienced...
 
-Because there are a number of valid reasons why a particular domain might fail to export to Dyn, the export process logs the error and continues.
+Because there are valid reasons why a particular domain fails to export to Dyn, the export process logs the error and continues. Failing to export *some* domains can still yield a successful export run.
+
+Exports are per-nameserver, periodic, and incremental. During any given export run, only the domains that have *changed* since the last successful export are processed. If you had 10,000 domains and 5 changed each minute, your exports would look like this:
+
+1. 10,000 domains, no previous success, 10,000 exported
+2. 10,000 domains, 5 changes, 5 exported
+3. 10,005 domains, 10 changes, 10 exported
+
+This is almost always The Right Thing. But what about those 150 domains that failed to import during export run #1? Not exporting them on subsequent exports is probably correct for most of them. But what about the rest? Until they are 'changed,' they will not attempt publishing to Dyn again. At this time, there is insufficient operational experience to handle this issue in an automated fashion.
 
 ### Data Hygiene
 
