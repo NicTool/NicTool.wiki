@@ -1,6 +1,6 @@
 ## See Also
 
-More specific instructions are available for [FreeBSD 10](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20FreeBSD%2010) and [CentOS].
+More specific instructions are available for [FreeBSD 10](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20FreeBSD%2010) and [CentOS](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20CentOS).
 
 ### Download the latest release
 
