@@ -4,7 +4,7 @@
 
 [Open Issues](https://github.com/msimerson/NicTool/issues?state=open)
 
-## Install NicTool
+### NicTool Overview
 
 A NicTool installation is comprised of:
 
@@ -19,12 +19,8 @@ A NicTool installation is comprised of:
     * Nameserver(s): [tinydns](Export-to-tinydns), [BIND](Export to BIND), [PowerDNS](Export%20to%20PowerDNS), [NSD](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/NSD.pm), [MaraDNS](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/MaraDNS.pm), and Knot DNS.
     * DNS services: [DynECT](Export%20to%20DynECT%20Managed%20DNS)
 
-On [FreeBSD 10](Install NicTool on FreeBSD 10), [CentOS](Install NicTool on CentOS), and everywhere else: [NicToolServer](http://www.nictool.com/docs/server/install.shtml) and [NicToolClient](http://www.nictool.com/docs/client/install.shtml)
-
-## Future
+### Future Plans
 
 * NicToolServer wants to be rewritten in Go or Node.js
 * AJAX API that deprecates both SOAP and XML/RPC
 * NicToolClient completely replaced by a JS webapp
-
-More content is migrating in this direction.
