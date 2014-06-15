@@ -1,7 +1,7 @@
 ## Install NicTool
 * [FreeBSD 10](Install NicTool on FreeBSD 10) 
 * [CentOS](Install NicTool on CentOS)
-* Everywhere: [NicToolServer](http://www.nictool.com/docs/server/install.shtml) and [NicToolClient](http://www.nictool.com/docs/client/install.shtml)
+* Everywhere: [NicToolServer](Install-NicToolServer) and [NicToolClient](http://www.nictool.com/docs/client/install.shtml)
 
 ## Install djbdns
 * [FreeBSD](Install djbdns on FreeBSD)
