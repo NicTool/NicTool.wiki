@@ -19,12 +19,12 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
 
 ### start up tinydns & axfrdns
 
-    ln -s /usr/local/tinydns/ns1 /service
-    ln -s /usr/local/axfrdns/ns1 /service
+    ln -s /usr/local/tinydns/$TINYNAME /service
+    ln -s /usr/local/axfrdns/$TINYNAME /service
 
 ### enable TCP support in axfrdns
 
-    cd /usr/local/axfrdns/ns1
+    cd /usr/local/axfrdns/$TINYNAME
     cat > tcp <<EOTCP
     :allow,AXFR=""
     :deny
@@ -50,15 +50,15 @@ Copy the contents of the SSH public key and paste it into the tinydns users auth
 Test by making an SSH connection from nt_export user account on the NicTool server to the tinydns account on the DNS server.
 
     su - nt_export
-    ssh tinydns_user@ns1.example.com
+    ssh tinydns_user@$TINYNAME
 
 You'll be prompted to accept the remote servers host key. You should then be logged in successfully. This must work in order for updates to happen automatically.
 
 ## Create the NicTool export
 
-    mkdir -p /usr/local/nictool/ns1
-    cd /usr/local/nictool/ns1
-    chown nt_export ../ns1
+    mkdir -p /usr/local/nictool/$TINYNAME
+    cd /usr/local/nictool/$TINYNAME
+    chown nt_export ../$TINYNAME
     ln -s ../server/bin/nt_export.pl .
     setuidgid nt_export ./nt_export.pl
     setuidgid nt_export ./nt_export.pl -nsid N
@@ -73,4 +73,4 @@ The nt_export.pl script will also leave behind a 'run' file in the export direct
 
 ## Start the NicTool export service
 
-     ln -s /usr/local/nictool/ns1 /service
+     ln -s /usr/local/nictool/$TINYNAME /service
