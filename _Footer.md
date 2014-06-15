@@ -1,2 +1,2 @@
 ***
-Install Step: [NicTool]() | [Nameserver]() | [Exports]()
+Install Steps: [NicTool]() | [Nameserver]() | [Exports]()
