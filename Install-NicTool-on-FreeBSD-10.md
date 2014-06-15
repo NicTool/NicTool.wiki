@@ -1,6 +1,6 @@
 # Install Perl 5
 
-    # pkg install perl5
+    pkg install perl5
 
 # Install NicTool Server & Client
 
