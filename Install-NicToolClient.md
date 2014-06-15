@@ -1,6 +1,8 @@
-### Download the sources: NicToolClient
+### Download the latest release
 
-### Expand the sources:
+A free download from the [TNPI store](http://www.tnpi.net/cart/index.php/downloads). Log in for access to the latest releases. NicTool Client and Server are in the NicTool-2.NN.tar.gz bundle.
+
+### Expand the archive
 
    tar -xzf NicToolClient-X.XX.tar.gz
 
@@ -10,46 +12,49 @@
     perl Makefile.PL
     make install clean
 
-### Move the distribution to it's long term resting place:
+### Move the distribution to DocumentRoot:
 
-mv NicToolClient-X.XX /usr/local/nictool/client
+    mv NicToolClient-X.XX /usr/local/nictool/client
 
-5. Configure Apache
+### Configure Apache
 
-This will vary from system to system, and dependent on what version of Apache you are using. A typical configuration is what I shall present below. These are additions to make to your httpd.conf file:
+This will vary dependent on your OS and Apache version. A typical configuration is presented. Make these additions to httpd.conf:
 
-PerlRequire /usr/local/nictool/client/lib/nictoolclient.conf
+    PerlRequire /usr/local/nictool/client/lib/nictoolclient.conf
+    
+    <VirtualHost *:80>
+        # force a https connection
+        ServerName dns.example.net
+        Redirect / https://dns.example.net/
+    </VirtualHost>
+    
+    <VirtualHost 207.89.154.94:443>
+        ServerName dns.example.net
+        Alias /images/ "/usr/local/nictool/client/htdocs/images/"
+        DocumentRoot /usr/local/nictool/client/htdocs
+        DirectoryIndex index.cgi
+        SSLEngine on
+        SSLCertificateFile /etc/ssl/certs/server.crt
+        SSLCertificateKeyFile /etc/ssl/private/server.key
 
-<VirtualHost *:80>
-    # force a https connection
-    ServerName dns.example.net
-    Redirect / https://dns.example.net/
-</VirtualHost>
+        <Files "*.cgi">
+           SetHandler perl-script
+           PerlResponseHandler ModPerl::Registry
+           PerlOptions +ParseHeaders
+           Options +ExecCGI
+        </Files>
+    
+        <Directory "/usr/local/nictool/client/htdocs">
+            AllowOverride None
+            Order allow,deny
+            Allow from all
+        </Directory>
+    </VirtualHost>
 
-<VirtualHost 207.89.154.94:443>
-    ServerName dns.example.net
-    Alias /images/ "/usr/local/nictool/client/htdocs/images/"
-    DocumentRoot /usr/local/nictool/client/htdocs
-    DirectoryIndex index.cgi
-    SSLEngine on
-    SSLCertificateFile /secure/path/to/certs/example.net.crt
-    SSLCertificateKeyFile /secure/path/to/certs/example.net.key
+### Configure nictoolclient.conf
 
-    <Files "*.cgi">
-       SetHandler perl-script
-       PerlResponseHandler ModPerl::Registry
-       PerlOptions +ParseHeaders
-       Options +ExecCGI
-    </Files>
+    vi /usr/local/nictool/client/lib/nictoolclient.conf
 
-    <Directory "/usr/local/nictool/client/htdocs">
-        AllowOverride None
-        Order allow,deny
-        Allow from all
-    </Directory>
- </VirtualHost>
-6. Configure nictoolclient.conf
+### Restart Apache
 
-vi /usr/local/nictool/client/lib/nictoolclient.conf
-
-7. Restart Apache
+    service httpd restart || service apache22 restart
