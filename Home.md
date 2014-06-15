@@ -20,5 +20,6 @@ Export classes: [tinydns](https://github.com/msimerson/NicTool/blob/master/serve
 
 * NicToolServer wants to be rewritten in Go or Node.js
 * AJAX API that deprecates both SOAP and XML/RPC
+* NicToolClient completely replaced by a JS webapp
 
 More content is migrating in this direction.
