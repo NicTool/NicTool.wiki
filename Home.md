@@ -13,6 +13,6 @@ On [FreeBSD 10](Install NicTool on FreeBSD 10), [CentOS](Install NicTool on Cent
 ## Future
 
 * NicToolServer wants to be rewritten in Go or Node.js
-* Expose AJAX API and deprecate both SOAP and XML/RPC
+* AJAX API that deprecates both SOAP and XML/RPC
 
 More content is migrating in this direction.
