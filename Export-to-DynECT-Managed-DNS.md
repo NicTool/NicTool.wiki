@@ -66,4 +66,4 @@ The reason for that appearance is that when domains are added via the DynECT API
     ns4.cadillac.net.
     ns2.p12.dynect.net.
 
-If I were particularly concerned about the appearance and/or branding of my DNS, I might prefer that only my domain name(s) show in the NS results. This seems not to be possible, as attempts to achieve [delete the Dyn branded NS records](https://help.dynect.net/delete-ns-records-api/) are met with "delete: Cannot delete service NS record" errors. 
+If I were concerned about the appearance and/or branding of my DNS, I might prefer that only my domain name(s) show in the NS results. This seems not to be possible, as attempts to achieve [delete the Dyn branded NS records](https://help.dynect.net/delete-ns-records-api/) are met with "delete: Cannot delete service NS record" errors. 
