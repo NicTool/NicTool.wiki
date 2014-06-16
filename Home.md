@@ -27,6 +27,7 @@ A NicTool installation is comprised of:
         * sends a DNS query to each nameserver and validates that the NS is up-to-date.
         * performs a whois query and makes sure NS records match NicTool
         * performs a dns trace from the roots and validates the delegation
+    * make NS new/edit form dynamic, like current zone record editor
 * Add a new AJAX API (deprecate SOAP and XML/RPC)
     * [NicTool API - get_zone_records XML error](https://www.tnpi.net/support/forums/index.php/topic,1048.0.html)
 * ANSI SQL, compatible with MySQL, Postgres, SQLite, etc. (work in progress)
