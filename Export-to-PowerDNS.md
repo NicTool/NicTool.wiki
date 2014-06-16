@@ -13,6 +13,6 @@
 
 ***
 
-# Admin Adventures with NicTool and PowerDNS
+### Admin Adventures with NicTool and PowerDNS
 
 Arthur Gouros: http://arthurguru.users.sourceforge.net/blog/pdns.html
