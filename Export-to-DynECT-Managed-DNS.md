@@ -74,3 +74,7 @@ If the server making the connections to the [DynECT Managed DNS API](https://hel
 The Dyn API exposes methods for managing zone records. I started writing methods that compared the zone records in NicTool against the records at Dyn. I quickly realized that while this would have resulted in smaller change sets, it would have required many more API requests.
 
 Instead, if a zone has changed in NicTool, it is deleted at Dyn and uploaded anew. Most zones are very small so any increase in bytes transferred is worth the reduction in API requests.
+
+### Acknowledgements
+
+DynECT support funded by [Miva Merchant](http://www.mivamerchant.com) and graciously donated to the NicTool project
