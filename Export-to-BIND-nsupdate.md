@@ -1,4 +1,4 @@
-### NicToolServer::Export::BIND::nsupdate
+### [NicToolServer::Export::BIND::nsupdate](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/BIND/nsupdate.pm)
 
 Export DNS information from NicTool as BIND zone updates. These exports are suitable for any running DNS server that accepts nsupdate inserted entries.
 
