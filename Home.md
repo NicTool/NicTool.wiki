@@ -19,7 +19,7 @@ A NicTool installation is comprised of:
     * Nameserver(s): [tinydns](Export-to-tinydns), [BIND](Export-to-BIND), [PowerDNS](Export-to-PowerDNS), [NSD](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/NSD.pm), [MaraDNS](https://github.com/msimerson/NicTool/blob/master/server/lib/NicToolServer/Export/MaraDNS.pm), and Knot DNS.
     * DNS services: [DynECT](Export-to-DynECT-Managed-DNS)
 
-### Future Plans
+### Future Plans / Wishlist
 
 * NicTool Server wants to be rewritten in Go or Node.js
 * NicTool Client wants to be rewritten as a JS web app (this is slowly happening)
@@ -34,3 +34,4 @@ A NicTool installation is comprised of:
 * External authentication providers
     * [Integrating Nictool with Active Directory](https://www.tnpi.net/support/forums/index.php/topic,941.0.html)
 * Zone Templates: create a zone and designate it as a template by publishing to zero nameservers. Any zones thus designated become available in the "Templates" dropdown when creating a new zone (or batch of zones).
+* Exports for additional DNS providers (Neustar UltraDNS, Route 53, DNS Made Easy, etc.)
