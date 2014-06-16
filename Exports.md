@@ -1,6 +1,6 @@
 ### Nameserver export instructions:
 
-The tinydns and BIND exports are very popular and robust. PowerDNS, NSD and Knot can all serve from BIND-style zone files. PowerDNS can also via a pipe-backend.
+The tinydns and BIND exports are the most common. PowerDNS, NSD and Knot can all serve from BIND-style zone files. PowerDNS can also serve via a tinydns data.cdb file and a pipe-backend.
 
 * Export to [tinydns](Export-to-tinydns)
 * Export to [BIND](Export-to-BIND)
