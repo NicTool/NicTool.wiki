@@ -11,6 +11,7 @@
 ## Publish to
 * [tinydns](Export-to-tinydns)
 * [BIND](Export-to-BIND)
+* [BIND nsupdate](Export-to-BIND-nsupdate)
 * [PowerDNS](Export-to-PowerDNS)
 * [DynECT](Export-to-DynECT-Managed-DNS)
 
