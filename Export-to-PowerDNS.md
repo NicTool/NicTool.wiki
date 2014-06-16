@@ -2,9 +2,9 @@
 
     If you choose PowerDNS as the export type, then NicTool will export as BIND-type zone files which the PowerDNS BIND backend uses. Add a section like the following to pdns.conf and you're off and running.
 
-    launch=bind
-    bind-config=/usr/local/nictool/ns1.example.com/data-ns1.example.com/named.conf.nictool
-    bind-check-interval=300
+        launch=bind
+        bind-config=/usr/local/nictool/ns1.example.com/data-ns1.example.com/named.conf.nictool
+        bind-check-interval=300
 
 2. PowerDNS NicTool backend
 
