@@ -12,7 +12,9 @@
 
 3. PowerDNS [tinydns backend](http://doc.powerdns.com/html/tinydnsbackend.html)
 
-    Configure NicTool to export to tinydns. PowerDNS can serve directly from the resulting data.cdb file. Until 2011, NicTool only exported to tinydns. There are few good reasons to choose this option any longer.
+    Configure NicTool to export to tinydns. PowerDNS can serve directly from the resulting data.cdb file.
+
+        tinydns-dbfile=/usr/local/nictool/ns1.example.com/data-ns1.example.com/data.cdb
 
 
 ***
