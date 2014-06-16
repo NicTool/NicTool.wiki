@@ -26,3 +26,5 @@ A NicTool installation is comprised of:
 * Add a new AJAX API (deprecate SOAP and XML/RPC)
     * [NicTool API - get_zone_records XML error](https://www.tnpi.net/support/forums/index.php/topic,1048.0.html)
 * ANSI SQL, compatible with MySQL, Postgres, SQLite, etc. (work in progress)
+* External authentication providers
+    * [Integrating Nictool with Active Directory](https://www.tnpi.net/support/forums/index.php/topic,941.0.html)
