@@ -28,3 +28,5 @@ A NicTool installation is comprised of:
 * ANSI SQL, compatible with MySQL, Postgres, SQLite, etc. (work in progress)
 * External authentication providers
     * [Integrating Nictool with Active Directory](https://www.tnpi.net/support/forums/index.php/topic,941.0.html)
+* Zone Templates
+    Create a zone and designate it as a template by publishing to 0 nameservers. Any zones thus designated become available in the "Templates" dropdown when creating a new zone (or batch of zones).
