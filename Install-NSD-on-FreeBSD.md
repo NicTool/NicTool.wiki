@@ -9,7 +9,9 @@
     cp /usr/local/etc/nsd/nsd.conf.sample /usr/local/etc/nsd/nsd.conf
     vim /usr/local/etc/nsd/nsd.conf
 
-Enable the remote-control options.
+Enable the remote-control options and set `zonesdir` to the export directory. It should look something like this:
+
+    zonesdir: "/usr/local/nictool/ns1.example.com/data-ns1.example.com"
 
 ### start NSD
 
