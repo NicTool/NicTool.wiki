@@ -12,9 +12,14 @@ The tinydns and BIND exports are very popular and robust. Since NSD and Knot ser
 
 ### DNS service providers
 
-DynECT support is new in 2014. Dyn has an excellent DNS platform and exports to their API work well, with caveats.
+DynECT support is new in 2014.
 
 * [DynECT](Export-to-DynECT-Managed-DNS)
+
+The NicTool project looks forward to supporting additional DNS service providers. Here's a couple links for comparisons of Managed DNS service providers.
+
+* [Comparison & Analysis of Managed DNS](http://blog.cloudharmony.com/2012/08/comparison-and-analysis-of-managed-dns.html)
+* [DNS reviews](http://www.dnsreviews.com)
 
 ### Export Classes
 
