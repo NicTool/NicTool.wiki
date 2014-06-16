@@ -79,7 +79,3 @@ Begin by creating a "test.com" subgroup in nictool, with a user in it. Then edit
     make test **
 
 ** Before testing on existing installs, back up your database!
-
-# Set up nameserver exports
-
-Visit the tinydns export page, the BIND Export page, or the PowerDNS Export page.
