@@ -34,4 +34,4 @@ A NicTool installation is comprised of:
 * External authentication providers
     * [Integrating Nictool with Active Directory](https://www.tnpi.net/support/forums/index.php/topic,941.0.html)
 * Zone Templates: create a zone and designate it as a template by publishing to zero nameservers. Any zones thus designated become available in the "Templates" dropdown when creating a new zone (or batch of zones).
-* Exports for additional DNS providers (Neustar UltraDNS, Route 53, DNS Made Easy, etc.)
+* Exports for additional DNS service providers (Neustar UltraDNS, Route 53, DNS Made Easy, etc.)
