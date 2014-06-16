@@ -2,13 +2,13 @@
 
 The tinydns and BIND exports are very popular and robust. PowerDNS, NSD and Knot can all serve from BIND-style zone files. PowerDNS can also via a pipe-backend.
 
-* [tinydns](Export-to-tinydns)
-* [BIND](Export-to-BIND)
-* [PowerDNS](Export-to-PowerDNS)
-* NSD
-* MaraDNS (new in 2013)
-* Knot DNS
-* [BIND-nsupdate](Export-to-BIND-nsupdate)
+* Export to [tinydns](Export-to-tinydns)
+* Export to [BIND](Export-to-BIND)
+* Export to [PowerDNS](Export-to-PowerDNS)
+* Export to NSD
+* Export to MaraDNS (new in 2013)
+* Export to Knot DNS
+* Export to [BIND-nsupdate](Export-to-BIND-nsupdate)
 
 Here are performance comparisons of different DNS servers:
 * [NSD4 performance measurements](http://www.nlnetlabs.nl/blog/2013/07/05/nsd4-performance-measurements/)
