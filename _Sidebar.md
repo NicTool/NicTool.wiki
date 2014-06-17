@@ -15,6 +15,7 @@
 * [PowerDNS](Export-to-PowerDNS)
 * [DynECT](Export-to-DynECT-Managed-DNS)
 * [Knot DNS](Install-Knot-on-FreeBSD)
+* [NSD](Install-NSD-on-FreeBSD)
 
 ## Support
 * [FAQ](FAQ)
