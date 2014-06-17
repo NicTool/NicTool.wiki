@@ -14,6 +14,7 @@
 * [BIND nsupdate](Export-to-BIND-nsupdate)
 * [PowerDNS](Export-to-PowerDNS)
 * [DynECT](Export-to-DynECT-Managed-DNS)
+* [Knot DNS](Install-Knot-on-FreeBSD)
 
 ## Support
 * [FAQ](FAQ)
