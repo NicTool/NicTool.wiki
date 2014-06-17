@@ -9,8 +9,6 @@
     cp /usr/local/etc/knot/knot.sample.conf /usr/local/etc/knot/knot.conf
 
     $EDITOR /usr/local/etc/knot/knot.conf
-    
-Add the line:
 
 Include the knot.conf.nictool file in the Data Directory specified in the NS configuration.
 
