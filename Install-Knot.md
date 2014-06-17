@@ -1,4 +1,4 @@
-## Install on FreeBSD
+## Install on FreeBSD 10
 
     pkg install knot
 
