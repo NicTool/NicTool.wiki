@@ -1,4 +1,4 @@
-### Install
+## Install on FreeBSD
 
     pkg install knot
 
@@ -9,6 +9,8 @@
     cp /usr/local/etc/knot/knot.sample.conf /usr/local/etc/knot/knot.conf
 
     $EDITOR /usr/local/etc/knot/knot.conf
+
+## Configure Knot
 
 Within the zone { } section of the knot.conf file, include the knot.conf.nictool file, which is located in the Data Directory specified in the NS configuration.
 
