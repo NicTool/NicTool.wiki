@@ -4,9 +4,11 @@
 * on [FreeBSD 10](Install-NicTool-on-FreeBSD-10) 
 * on [CentOS](Install-NicTool-on-CentOS)
 
-## Install djbdns
-* on [FreeBSD](Install-djbdns-on-FreeBSD)
-* on [CentOS](Install-djbdns-on-CentOS)
+## Install Nameserver
+* [djbdns on FreeBSD](Install-djbdns-on-FreeBSD)
+* [djbdns on CentOS](Install-djbdns-on-CentOS)
+* [Knot DNS](Install-Knot)
+* [NSD](Install-NSD)
 
 ## Publish to
 * [tinydns](Export-to-tinydns)
