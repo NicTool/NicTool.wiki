@@ -12,7 +12,9 @@
     
 Add the line:
 
-    include "/usr/local/nictool/ns1.example.com/data-ns1.example.com/knot.conf.nictool";
+Include the knot.conf.nictool file in the Data Directory specified in the NS configuration.
+
+    include "/var/db/knot/knot.conf.nictool";
 
 ### Start
 
