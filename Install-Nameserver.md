@@ -6,7 +6,7 @@
 * [NSD](Install-NSD)
 * [MaraDNS](Install-MaraDNS)
 
-All nameservers listed except tinydns can serve from BIND-style zone files. Like tinydns, NSD compiles all the DNS data into a database which it serves from. 
+BIND needs no install instructions as it's very portable and already installed on most Unix-like systems.  All nameservers except tinydns and MaraDNS can read from BIND-style zone files. Like tinydns, NSD compiles all the data into a database which it serves from. 
 
 ### References
 
