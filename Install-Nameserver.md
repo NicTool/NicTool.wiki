@@ -11,7 +11,7 @@
 
 Performance comparisons of DNS servers:
 
-* [NSD4 performance measurements](http://www.nlnetlabs.nl/blog/2013/07/05/nsd4-performance-measurements/)
+* [NSD4 performance measurements](http://www.nlnetlabs.nl/blog/2013/07/05/nsd4-performance-measurements/) comparing BIND, NSD, Knot, and Yadifa
 * [Knot DNS Benchmarks](https://www.knot-dns.cz/pages/benchmark.html)
 
 Comparison of managed DNS service providers.
