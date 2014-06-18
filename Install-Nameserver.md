@@ -21,7 +21,7 @@ All nameservers listed except tinydns can serve from BIND-style zone files. Like
 * [Knot DNS Benchmarks](https://www.knot-dns.cz/pages/benchmark.html) with BIND, Knot, NSD, and PowerDNS
 * [Yadifa benchmarks](http://www.yadifa.eu/benchmark) with Knot, NSD, and BIND 9
 
-**TL;DR** NSD, Knot, and Yadifa scale really really well.
+**TL;DR** NSD, Knot, and Yadifa scale really really well. Tinydns was always faster than BIND. PowerDNS is comparable to BIND.
 
 Comparison of managed DNS service providers.
 
