@@ -10,9 +10,9 @@ Download the latest version of NicTool from the tnpi.net store and copy it to yo
     tar -xzf ~matt/NicTool.tar.gz
     tar -xzf server/NicToolServer-2.??.tar.gz
     tar -xzf client/NicToolClient-2.??.tar.gz
-    mv server foo; mv NicToolServer-2.?? server
-    mv client bar; mv NicToolClient-2.?? client
-    rm -rf foo bar
+    rm -rf client server
+    mv NicToolServer-2.?? server
+    mv NicToolClient-2.?? client
     cd client; perl Makefile.PL; make; sudo make install clean
     cd ../server; perl Makefile.PL; make; sudo make install clean
 
