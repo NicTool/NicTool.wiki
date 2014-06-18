@@ -11,6 +11,7 @@ All nameservers listed except tinydns can serve from BIND-style zone files. Like
 ### References
 
 [Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software) at Wikipedia
+[Alternative DNS Servers](http://www.amazon.com/Alternative-DNS-Servers-Deployment-Back-Ends/dp/0954452992) at Amazon
 
 TL:DR; BIND aims to support every DNS feature possible. NSD, Knot, and Yadifa aim to be fast and secure. Tinydns is secure and fast.
 
