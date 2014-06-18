@@ -4,6 +4,7 @@
 * [djbdns on CentOS](Install-djbdns-on-CentOS)
 * [Knot](Install-Knot)
 * [NSD](Install-NSD)
+* [MaraDNS](Install-MaraDNS)
 
 All nameservers listed except tinydns can serve from BIND-style zone files. Like tinydns, NSD compiles all the DNS data into a database which it serves from. 
 
