@@ -1,9 +1,10 @@
 Tested on OpenBSD 5.5
 
-### install Apache + mod_perl2
+### install packaged dependencies
 
     export PKG_PATH=ftp://mirror.esc7.net/pub/OpenBSD/5.5/packages/`machine -a`/
     pkg_add -r ap2-mod_perl-2.0.7p0.tgz
+    pkg_add -r mysql-server
 
 $EDITOR /etc/apache2/httpd2.conf and add the following line:
 
