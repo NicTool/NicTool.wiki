@@ -25,7 +25,7 @@ Comparison of managed DNS service providers.
 
 ### DNS Server Security
 
-[DNS Security Issues](http://maradns.samiam.org/DNS.security.comparison.txt) summarized by Sam (author of MaraDNS)
-[CVE details](http://cvedetails.com/index.php)
+* [DNS Security Issues](http://maradns.samiam.org/DNS.security.comparison.txt) summarized by Sam (author of MaraDNS)
+* [CVE details](http://cvedetails.com/index.php)
 
 TL;DR: In order of fewest vulnerabilities: tinydns (0), NSD (0), MaraDNS (12), PowerDNS (7), [BIND](http://www.cvedetails.com/vulnerability-list/vendor_id-64/product_id-144/ISC-Bind.html) (78)
