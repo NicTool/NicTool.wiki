@@ -17,7 +17,7 @@ Installing djbdns will also automatically install ucspi-tcp and daemontools.
     ln -s /var/service /service
     service svscan start
 
-## Return
+## Next
 
 [Export-to-tinydns](Export-to-tinydns)
 
