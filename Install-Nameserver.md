@@ -11,12 +11,15 @@ All nameservers listed except tinydns can serve from BIND-style zone files. Like
 
 [Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software) at Wikipedia
 
-Performance comparisons of DNS servers:
+TL:DR; BIND aims to support every DNS feature possible. NSD, Knot, and Yadifa aim to be fast and secure. Tinydns is secure and fast.
+
+### Performance comparisons:
 
 * [NSD4 performance measurements](http://www.nlnetlabs.nl/blog/2013/07/05/nsd4-performance-measurements/) comparing BIND, NSD, Knot, and Yadifa
 * [Knot DNS Benchmarks](https://www.knot-dns.cz/pages/benchmark.html) with BIND, Knot, NSD, and PowerDNS
+* [Yadifa benchmarks](http://www.yadifa.eu/benchmark) with Knot, NSD, and BIND 9
 
-TL;DR version: BIND and PowerDNS are okay a low traffic levels. NSD & Knot scale much better.  Performance partially explains why so many root servers use NSD & Knot. 
+TL;DR version: NSD, Knot, and Yadifa perform substantially better, especially under high loads.
 
 Comparison of managed DNS service providers.
 
