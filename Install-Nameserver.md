@@ -5,6 +5,8 @@
 * [Knot](Install-Knot)
 * [NSD](Install-NSD)
 
+All nameservers listed except tinydns can serve from BIND-style zone files. Like tinydns, NSD compiles all the DNS data into a database which it serves from. 
+
 ### References
 
 [Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software) at Wikipedia
@@ -14,9 +16,16 @@ Performance comparisons of DNS servers:
 * [NSD4 performance measurements](http://www.nlnetlabs.nl/blog/2013/07/05/nsd4-performance-measurements/) comparing BIND, NSD, Knot, and Yadifa
 * [Knot DNS Benchmarks](https://www.knot-dns.cz/pages/benchmark.html) with BIND, Knot, NSD, and PowerDNS
 
-TL;DR version: NSD & Knot are both very fast. BIND and PowerDNS are quite a bit slower. Performance partially explains why so many root servers use NSD & Knot. 
+TL;DR version: BIND and PowerDNS are okay a low traffic levels. NSD & Knot scale much better.  Performance partially explains why so many root servers use NSD & Knot. 
 
 Comparison of managed DNS service providers.
 
 * [Comparison & Analysis of Managed DNS](http://blog.cloudharmony.com/2012/08/comparison-and-analysis-of-managed-dns.html)
 * [DNS reviews](http://www.dnsreviews.com)
+
+### DNS Server Security
+
+[DNS Security Issues](http://maradns.samiam.org/DNS.security.comparison.txt) summarized by Sam (author of MaraDNS)
+[CVE details](http://cvedetails.com/index.php)
+
+TL;DR: In order of fewest vulnerabilities: tinydns (0), NSD (0), MaraDNS (12), PowerDNS (7), [BIND](http://www.cvedetails.com/vulnerability-list/vendor_id-64/product_id-144/ISC-Bind.html) (78)
