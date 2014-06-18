@@ -1,8 +1,8 @@
-# Install Perl 5
+## Install Dependencies
 
-    pkg install perl5
+    pkg install -y perl5 mysql55-server
 
-# Install NicTool Server & Client
+## Install NicTool Server & Client
 
 Download the latest version of NicTool from the tnpi.net store and copy it to your home directory on the server. Then:
 
@@ -16,27 +16,27 @@ Download the latest version of NicTool from the tnpi.net store and copy it to yo
     cd client; perl Makefile.PL; make; sudo make install clean
     cd ../server; perl Makefile.PL; make; sudo make install clean
 
-# Install NicTool dependencies
+### Install perl dependencies
 
     cd /usr/local/nictool/server; perl bin/nt_install_deps.pl
     cd /usr/local/nictool/client; perl bin/install_deps.pl
 
-# Configure MySQL
+## Configure MySQL
 
     echo 'mysql_enable="YES"' >> /etc/rc.conf
     service mysql-server start
     cd /usr/local/nictool/server/sql
     perl create_tables.pl
 
-# configure nictoolserver.conf
+## configure nictoolserver.conf
 
 Make sure the database settings are the same as what you defined in create_tables.pl
 
     vi /usr/local/nictool/server/lib/nictoolserver.conf
 
-# configure apache
+## configure apache
 
-## install a self-signed SSL certificate
+### install a self-signed SSL certificate
 
     mkdir /etc/ssl/certs /etc/ssl/private
     chmod o-r /etc/ssl/private
