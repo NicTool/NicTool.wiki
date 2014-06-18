@@ -4,3 +4,17 @@
 * [djbdns on CentOS](Install-djbdns-on-CentOS)
 * [Knot](Install-Knot)
 * [NSD](Install-NSD)
+
+### References
+
+[Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software)
+
+Performance comparisons of DNS servers:
+
+* [NSD4 performance measurements](http://www.nlnetlabs.nl/blog/2013/07/05/nsd4-performance-measurements/)
+* [Knot DNS Benchmarks](https://www.knot-dns.cz/pages/benchmark.html)
+
+Comparison of managed DNS service providers.
+
+* [Comparison & Analysis of Managed DNS](http://blog.cloudharmony.com/2012/08/comparison-and-analysis-of-managed-dns.html)
+* [DNS reviews](http://www.dnsreviews.com)
