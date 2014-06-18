@@ -15,13 +15,16 @@ $EDITOR /etc/apache2/httpd2.conf and add the following line:
     cd /var/www/htdocs
     mkdir nictool
     tar -xzf /home/matt/NicTool.tar.gz
-    tar -xzf client/NicToolClient-2.24.tar.gz
-    tar -xzf server/NicToolServer-2.24.tar.gz
+    tar -xzf client/NicToolClient-2.??.tar.gz
+    tar -xzf server/NicToolServer-2.??.tar.gz
     rm -rf client server
-    mv NicToolServer-2.24 nictool/server
-    mv NicToolClient-2.24 nictool/client
+    mv NicToolServer-2.?? nictool/server
+    mv NicToolClient-2.?? nictool/client
     cd nictool/server
     ./bin/nt_install_deps.pl
+    cd nictool/client
+    ./bin/install_deps.pl
 
+NicTool will not easily work with Apache being chrooted. NicTool needs to load a bunch of perl modules, including DBD::mysql, which must be able to load the mysql client libraries. At the very least, you'd need perl and mysql-client installed within the chroot environment. It's much better to just dedicated a (virtual) machine to running NicTool Server.
 
     apachectl start
