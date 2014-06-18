@@ -1,6 +1,6 @@
 ## Install Dependencies
 
-    pkg install -y perl5 mysql55-server
+    pkg install -y perl5 mysql55-server expat2
 
 ## Install NicTool Server & Client
 
