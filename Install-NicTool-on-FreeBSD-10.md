@@ -32,7 +32,7 @@ Download the latest version of NicTool from the tnpi.net store and copy it to yo
 
 Make sure the database settings are the same as what you defined in create_tables.pl
 
-    vi /usr/local/nictool/server/lib/nictoolserver.conf
+    $EDITOR /usr/local/nictool/server/lib/nictoolserver.conf
 
 ## configure apache
 
@@ -48,7 +48,7 @@ Make sure the database settings are the same as what you defined in create_table
 
 ## adjust httpd.conf
 
-    vim /usr/local/etc/apache22/httpd.conf (disable mod_unique, enable perl_module)
+    $EDITOR /usr/local/etc/apache22/httpd.conf (disable mod_unique, enable perl_module)
 
 ## start apache
 
