@@ -7,7 +7,7 @@
 
 ### References
 
-[Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software)
+[Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software) at Wikipedia
 
 Performance comparisons of DNS servers:
 
