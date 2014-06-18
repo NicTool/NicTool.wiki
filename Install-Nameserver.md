@@ -33,6 +33,6 @@ Comparison of managed DNS service providers.
 * [DNS Security Issues](http://maradns.samiam.org/DNS.security.comparison.txt) summarized by Sam (author of MaraDNS)
 * [CVE details](http://cvedetails.com/index.php)
 
-Where it wasn't a much work *cough*not BIND*cough*, I excluded vulnerabilities that applied to the recursive portions of a DNS package. Example: djbdns had 3 CVEs for dnscache and 0 for tinydns.
+Where it wasn't much work *cough*not BIND*cough*, I excluded vulnerabilities that applied to the recursive portions of a DNS package. Example: djbdns had 3 CVEs for dnscache and 0 for tinydns.
 
 **TL;DR** In order of fewest vulnerabilities: tinydns (0), Knot (0), [NSD](http://www.cvedetails.com/product/17420/Nlnetlabs-NSD.html?vendor_id=9613) (2), [MaraDNS](http://www.cvedetails.com/product/2543/Maradns-Maradns.html?vendor_id=1470) (12), [PowerDNS](http://www.cvedetails.com/product/4958/Powerdns-Powerdns.html?vendor_id=2834) (8), [BIND](http://www.cvedetails.com/vulnerability-list/vendor_id-64/product_id-144/ISC-Bind.html) (78)
