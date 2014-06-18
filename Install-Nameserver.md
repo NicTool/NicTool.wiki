@@ -13,7 +13,7 @@ All nameservers listed except tinydns can serve from BIND-style zone files. Like
 * [Comparison of DNS server software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software) at Wikipedia
 * [Alternative DNS Servers](https://affiliate-program.amazon.com/gp/associates/network/build-links/individual/simple-get-html.html?ie=UTF8&asin=0954452992&assoc_ss_ref=http%3A%2F%2Fwww.amazon.com%2Fgp%2Fproduct%2F0954452992&parentASIN=0954452992) at Amazon
 
-*TL:DR;* BIND aims to support every DNS feature possible. NSD, Knot, and Yadifa aim to be fast and secure. Tinydns is secure and fast.
+**TL:DR;** BIND aims to support every DNS feature possible. NSD, Knot, and Yadifa aim to be fast and secure. Tinydns is secure and fast.
 
 ### Performance comparisons:
 
@@ -21,7 +21,7 @@ All nameservers listed except tinydns can serve from BIND-style zone files. Like
 * [Knot DNS Benchmarks](https://www.knot-dns.cz/pages/benchmark.html) with BIND, Knot, NSD, and PowerDNS
 * [Yadifa benchmarks](http://www.yadifa.eu/benchmark) with Knot, NSD, and BIND 9
 
-*TL;DR* NSD, Knot, and Yadifa scale really really well.
+**TL;DR** NSD, Knot, and Yadifa scale really really well.
 
 Comparison of managed DNS service providers.
 
@@ -35,4 +35,4 @@ Comparison of managed DNS service providers.
 
 Where it wasn't a much work *cough*not BIND*cough*, I excluded vulnerabilities that applied to the recursive portions of a DNS package. Example: djbdns had 3 CVEs for dnscache and 0 for tinydns.
 
-*TL;DR* In order of fewest vulnerabilities: tinydns (0), Knot (0), [NSD](http://www.cvedetails.com/product/17420/Nlnetlabs-NSD.html?vendor_id=9613) (2), [MaraDNS](http://www.cvedetails.com/product/2543/Maradns-Maradns.html?vendor_id=1470) (12), [PowerDNS](http://www.cvedetails.com/product/4958/Powerdns-Powerdns.html?vendor_id=2834) (8), [BIND](http://www.cvedetails.com/vulnerability-list/vendor_id-64/product_id-144/ISC-Bind.html) (78)
+**TL;DR** In order of fewest vulnerabilities: tinydns (0), Knot (0), [NSD](http://www.cvedetails.com/product/17420/Nlnetlabs-NSD.html?vendor_id=9613) (2), [MaraDNS](http://www.cvedetails.com/product/2543/Maradns-Maradns.html?vendor_id=1470) (12), [PowerDNS](http://www.cvedetails.com/product/4958/Powerdns-Powerdns.html?vendor_id=2834) (8), [BIND](http://www.cvedetails.com/vulnerability-list/vendor_id-64/product_id-144/ISC-Bind.html) (78)
