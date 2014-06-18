@@ -54,3 +54,5 @@ Make sure the database settings are the same as what you defined in create_table
 
     echo 'apache22_enable="YES"' >> /etc/rc.conf
     service apache22 start
+
+Point your web browser at https://my.nictool.host/
