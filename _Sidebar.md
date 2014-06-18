@@ -18,6 +18,7 @@
 * [DynECT](Export-to-DynECT-Managed-DNS)
 * [Knot DNS](Install-Knot)
 * [NSD](Install-NSD)
+* [MaraDNS](Install-MaraDNS)
 
 ## Support
 * [FAQ](FAQ)
