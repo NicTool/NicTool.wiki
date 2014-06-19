@@ -1,4 +1,4 @@
-NOTE: more specific instructions are available for [FreeBSD 10](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20FreeBSD%2010) and [CentOS](https://github.com/msimerson/NicTool/wiki/Install%20NicTool%20on%20CentOS).
+NOTE: more specific instructions are available for [FreeBSD 10](https://github.com/msimerson/NicTool/wiki/Install-NicTool-on-FreeBSD-10) and [CentOS](https://github.com/msimerson/NicTool/wiki/Install-NicTool-on-CentOS).
 
 ### Download the latest release
 
@@ -55,7 +55,9 @@ This will vary dependent on your OS and Apache version. A typical configuration 
 
 ### Configure nictoolclient.conf
 
-    vi /usr/local/nictool/client/lib/nictoolclient.conf
+    cd /usr/local/nictool/client
+    cp lib/nictoolclient.conf.dist lib/nictoolclient.conf
+    $EDITOR lib/nictoolclient.conf
 
 ### Restart Apache
 
