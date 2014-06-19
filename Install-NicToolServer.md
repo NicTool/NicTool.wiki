@@ -63,6 +63,7 @@ There is a bug in the current version of SOAP::Lite. You may need [this patch](h
 
 ### Configure nictoolserver.conf
 
+    cp /usr/local/nictool/server/lib/nictoolserver.conf.dist /usr/local/nictool/server/lib/nictoolserver.conf
     vi /usr/local/nictool/server/lib/nictoolserver.conf
 
 ### Restart Apache
