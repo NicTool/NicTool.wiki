@@ -15,6 +15,7 @@ Download the latest version of NicTool from the tnpi.net store and copy it to yo
     mv NicToolServer-2.?? server
     mv NicToolClient-2.?? client
     cd client; perl Makefile.PL; make; sudo make install clean
+    test -f lib/nictoolclient.conf || cp nictoolclient.conf.dist nictoolclient.conf
     cd ../server; perl Makefile.PL; make; sudo make install clean
 
 ### Install perl dependencies
@@ -33,7 +34,9 @@ Download the latest version of NicTool from the tnpi.net store and copy it to yo
 
 Make sure the database settings are the same as what you defined in create_tables.pl
 
-    $EDITOR /usr/local/nictool/server/lib/nictoolserver.conf
+    cd /usr/local/nictool/server/lib
+    test -f nictoolserver.conf || cp nictoolserver.conf.dist nictoolserver.conf
+    $EDITOR nictoolserver.conf
 
 ## configure apache
 
