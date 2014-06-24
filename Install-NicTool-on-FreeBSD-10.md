@@ -52,7 +52,9 @@ Make sure the database settings are the same as what you defined in create_table
 
 ## adjust httpd.conf
 
-    $EDITOR /usr/local/etc/apache22/httpd.conf (disable mod_unique, enable perl_module)
+Disable mod_unique and enable perl_module
+
+    $EDITOR /usr/local/etc/apache22/httpd.conf
 
 ## start apache
 
