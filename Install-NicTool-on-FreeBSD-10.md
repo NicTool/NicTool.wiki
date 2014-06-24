@@ -15,7 +15,7 @@ Download the latest version of NicTool from the tnpi.net store and copy it to yo
     mv NicToolServer-2.?? server
     mv NicToolClient-2.?? client
     cd client; perl Makefile.PL; make; sudo make install clean
-    test -f lib/nictoolclient.conf || cp nictoolclient.conf.dist nictoolclient.conf
+    test -f lib/nictoolclient.conf || cp lib/nictoolclient.conf.dist lib/nictoolclient.conf
     cd ../server; perl Makefile.PL; make; sudo make install clean
 
 ### Install perl dependencies
