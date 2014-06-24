@@ -1,6 +1,6 @@
 ## Install Dependencies
 
-    pkg install -y perl5 mysql55-server expat2 apache22 ap22-mod_perl2 rsync
+    pkg install -y perl5 mysql55-server apache22 ap22-mod_perl2 rsync
 
 ## Install NicTool Server & Client
 
