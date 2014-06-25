@@ -32,21 +32,21 @@ cd client; perl Makefile.PL; make; sudo make install clean
 cd ../server; perl Makefile.PL; make; sudo make install clean
 ```
 ### Install NicTool perl dependencies
-
-    cd /usr/local/nictool/server; perl bin/nt_install_deps.pl
-    cd /usr/local/nictool/client; perl bin/install_deps.pl
-
+```
+cd /usr/local/nictool/server; perl bin/nt_install_deps.pl
+cd /usr/local/nictool/client; perl bin/install_deps.pl
+```
 ### Install NicTool database
-
-    cd /usr/local/nictool/server/sql
-    perl create_tables.pl
-
+```
+cd /usr/local/nictool/server/sql
+perl create_tables.pl
+```
 ### configure nictoolserver.conf
 
 Make sure the database settings are the same as what you defined in create_tables.pl
-
-    vi /usr/local/nictool/server/lib/nictoolserver.conf
-
+```
+vi /usr/local/nictool/server/lib/nictoolserver.conf
+```
 ### configure apache
 Install a self-signed SSL certificate
 ```
@@ -56,7 +56,7 @@ openssl req -x509 -nodes -days 2190 -newkey rsa:2048 -keyout /etc/ssl/private/se
 ```
 Install nictool Apache vhost declarations
 ```
-    fetch -o /etc/httpd/conf.d/z_nictool.conf  http://www.nictool.com/download/nictool.conf
+fetch -o /etc/httpd/conf.d/z_nictool.conf  http://www.nictool.com/download/nictool.conf
 ```
 adjust httpd.conf
 ```
