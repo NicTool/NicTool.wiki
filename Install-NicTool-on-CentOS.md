@@ -1,3 +1,11 @@
+### Update CentOS
+
+First step is to update the system to the latest and greatest version of CentOS
+
+```
+yum update
+```
+
 When installing NicTool on CentOS, especially a minimal install, it's necessary to manually install a few dependencies first.
 
     yum install mysql mysql-server mysql-devel
