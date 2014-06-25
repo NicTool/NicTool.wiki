@@ -1,13 +1,12 @@
 ### Update CentOS
 
-First step is to update the system to the latest and greatest version of CentOS
-
 ```
 yum update
 ```
 
 When installing NicTool on CentOS, especially a minimal install, it's necessary to manually install a few dependencies first.
 
+```
     yum install mysql mysql-server mysql-devel
     chkconfig mysqld on
     service mysqld start
@@ -18,7 +17,7 @@ When installing NicTool on CentOS, especially a minimal install, it's necessary 
 
     yum install curl gcc make gettext gettext-devel rsync libxml2 libxml2-devel
     yum install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
-
+```
 
 # Install NicTool Server & Client
 
