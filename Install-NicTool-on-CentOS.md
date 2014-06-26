@@ -1,5 +1,5 @@
 ### Update CentOS
-
+See also [CentOS-6](Install-NicTool-2.25-on-CentOS-6)
 ```
 yum update
 ```
