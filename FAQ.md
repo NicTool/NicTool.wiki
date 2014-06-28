@@ -10,6 +10,7 @@
 1. [Can I specify a BIND zone template for each zone?](FAQ#can-i-specify-a-bind-zone-template-for-each-zone)
 1. [Does NicTool support locations or views?](FAQ#does-nictool-support-locations-or-views)
 1. [Run two instances of NicTool Server on Apache](FAQ#two-nictool-one-apache)
+
 *** 
 
 ### What does NicTool need to run?
