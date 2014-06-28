@@ -96,3 +96,10 @@ See [this post](https://www.tnpi.net/support/forums/index.php/topic,1004.msg2814
 Support exists for exporting tinydns locations in the database and export scripts. That support still needs to be added to NicToolServer and NicToolClient. 
 
 ***
+
+### Two Nictool-One Apache
+
+It is possible to run two instances of NicTool Server (on separate ports, of course) under one Apache 2 instance. The secret is adding the '+Parent' option in each vhost declaration. See [this article on mod_perl OTRS](http://blog.otrs.org/2010/08/11/how-to-run-multiple-mod_perl-supported-otrs-
+on-a-single-host/)
+
+***
