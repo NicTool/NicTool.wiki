@@ -46,9 +46,10 @@ perl create_tables.pl
 
 Make sure the database settings are the same as what you defined in create_tables.pl
 ```
-cd /usr/local/nictool/server
-cp lib/nictoolserver.conf.dist lib/nictoolserver.conf
-vim lib/nictoolserver.conf
+cd /usr/local/nictool/
+cp client/lib/nictoolclient.conf.dist client/lib/nictoolclient.conf
+cp server/lib/nictoolserver.conf.dist server/lib/nictoolserver.conf
+vim server/lib/nictoolserver.conf
 ```
 ### configure apache
 Install a self-signed SSL certificate
