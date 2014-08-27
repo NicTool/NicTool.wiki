@@ -1,4 +1,4 @@
-    yum install curl gcc make rsync
+    yum -y install curl gcc make rsync
     mkdir -p /root/dns
     cd /root/dns
     curl -O http://cr.yp.to/ucspi-tcp/ucspi-tcp-0.88.tar.gz
