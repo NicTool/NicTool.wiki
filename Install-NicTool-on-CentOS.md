@@ -7,16 +7,16 @@ yum update
 On CentOS, especially a minimal install, it's helpful to pre-install a few dependencies.
 
 ```
-yum install mysql mysql-server mysql-devel
+yum -y install mysql mysql-server mysql-devel
 chkconfig mysqld on
 service mysqld start
 
-yum install httpd httpd-devel mod_perl mod_perl-devel mod_ssl 
+yum -y install httpd httpd-devel mod_perl mod_perl-devel mod_ssl 
 chkconfig httpd on
 service httpd start
 
-yum install curl gcc make gettext gettext-devel rsync libxml2 libxml2-devel
-yum install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
+yum -y install curl gcc make gettext gettext-devel rsync libxml2 libxml2-devel
+yum -y install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
 ```
 
 ### Install NicTool Server & Client
