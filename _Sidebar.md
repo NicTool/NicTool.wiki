@@ -1,24 +1,24 @@
 ## Install NicTool
-* [NicTool Server](wiki/Install-NicToolServer)
-* [NicTool Client](wiki/Install-NicToolClient)
-* on [FreeBSD 10](wiki/Install-NicTool-on-FreeBSD-10) 
-* on [CentOS](wiki/Install-NicTool-on-CentOS)
+* [NicTool Server](Install-NicToolServer)
+* [NicTool Client](Install-NicToolClient)
+* on [FreeBSD 10](Install-NicTool-on-FreeBSD-10) 
+* on [CentOS](Install-NicTool-on-CentOS)
 
 ## Install Nameserver
-* [djbdns on FreeBSD](wiki/Install-djbdns-on-FreeBSD)
-* [djbdns on CentOS](wiki/Install-djbdns-on-CentOS)
-* [Knot DNS](wiki/Install-Knot)
-* [NSD](wiki/Install-NSD)
+* [djbdns on FreeBSD](Install-djbdns-on-FreeBSD)
+* [djbdns on CentOS](Install-djbdns-on-CentOS)
+* [Knot DNS](Install-Knot)
+* [NSD](Install-NSD)
 
 ## Publish to
-* [tinydns](wiki/Export-to-tinydns)
-* [BIND](wiki/Export-to-BIND)
-* [BIND nsupdate](wiki/Export-to-BIND-nsupdate)
-* [PowerDNS](wiki/Export-to-PowerDNS)
-* [DynECT](wiki/Export-to-DynECT-Managed-DNS)
-* [Knot DNS](wiki/Install-Knot)
-* [NSD](wiki/Install-NSD)
-* [MaraDNS](wiki/Install-MaraDNS)
+* [tinydns](Export-to-tinydns)
+* [BIND](Export-to-BIND)
+* [BIND nsupdate](Export-to-BIND-nsupdate)
+* [PowerDNS](Export-to-PowerDNS)
+* [DynECT](Export-to-DynECT-Managed-DNS)
+* [Knot DNS](Install-Knot)
+* [NSD](Install-NSD)
+* [MaraDNS](Install-MaraDNS)
 
 ## Support
 * [FAQ](FAQ)
