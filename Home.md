@@ -2,7 +2,7 @@
 
 [FAQ](FAQ), [Message Board](http://www.tnpi.net/support/forums/index.php/board,10.0.html), [Email list](http://www.nictool.com/support/), and [Commercial support](http://www.tnpi.net/cart/index.php/categories/nictool)
 
-[Open Issues](https://github.com/msimerson/NicTool/issues?state=open)
+[Open Issues](https://github.com/msimerson/NicTool/issues?q=is%3Aopen)
 
 ### NicTool Overview
 
