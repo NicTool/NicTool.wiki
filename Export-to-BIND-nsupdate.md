@@ -11,7 +11,8 @@ This exports a nsupdate.log file with the changes that have occured since the la
 ### Key based nsupdates (recommended!)
 Generate the keyfile with dnssec-keygen and insert the name and path of the keyfile into nsupdate.pm.
 You can generate the keyfile with:
-   dnssec-keygen -a hmac-md5 -b 128 -n ENTITY *key name here*
+   dnssec-keygen -a hmac-md5 -b 128 -n ENTITY **key name here**
+
 Ensure the key is also in your named.conf / included in named as needed and the allow is also configured correctly to allow based on the key
 
 Note: If you are loading the key into named from an included named formatted keyfile, that same keyfile can also be used by nsupdate to do the insert saving you having to keep multiple key formats for each to use seperately.
