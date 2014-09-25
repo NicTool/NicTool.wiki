@@ -6,9 +6,17 @@ The exports are done as both a full kickstart for each zone file, as well as a d
 
 ### nsupdate.log
 
-This exports a nsupdate.log file with the changes that have occured since the last run. This file should be injected into the named server using nsupdate and is currently set up to not use a key (use IP restrictions to secure your dynamic updates)
+This exports a nsupdate.log file with the changes that have occured since the last run. This file should be injected into the named server using nsupdate and is currently set up to handle a key if required.
 
-A key secured method will be added at a later date.
+### Key based nsupdates (recommended!)
+Generate the keyfile with dnssec-keygen and insert the name and path of the keyfile into nsupdate.pm.
+You can generate the keyfile with:
+   dnssec-keygen -a hmac-md5 -b 128 -n ENTITY *key name here*
+Ensure the key is also in your named.conf / included in named as needed and the allow is also configured correctly to allow based on the key
+
+Note: If you are loading the key into named from an included named formatted keyfile, that same keyfile can also be used by nsupdate to do the insert saving you having to keep multiple key formats for each to use seperately.
+
+Note2: More information can be found across the internet, this link details the basic named configuration process: http://caunter.ca/nsupdate.txt
 
 ### NicTool Forum threads:
 
