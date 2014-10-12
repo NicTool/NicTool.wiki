@@ -8,9 +8,10 @@
 
 ```
 $ ./bin/nt_import.pl 
-Please enter Location of file you would like to import data from: ./data-example.info
-Please enter NicTool user you would like to import data as: matt
-Please enter NicTool user password: Please enter are you importing from tinydns or BIND? [BIND]: tinydns
+Location of file you would like to import data from: ./data-example.info
+NicTool user you would like to import data as: matt
+NicTool user password: 
+Are you importing from tinydns or BIND? [BIND]: tinydns
 importing example.info
 NS : example.info::ns1.example.com:172800
 NS : example.info::ns2.example.com:172800
