@@ -7,7 +7,7 @@
 ## tinydns
 
 ```
-$ ./bin/nt_import.pl 
+$ /usr/local/nictool/server/bin/nt_import.pl 
 Location of file you would like to import data from: ./data-example.info
 NicTool user you would like to import data as: matt
 NicTool user password: 
