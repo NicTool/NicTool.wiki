@@ -48,13 +48,14 @@ Make sure the database settings are the same as what you defined in create_table
 
 ## install nictool Apache vhost declarations
 
-    fetch -o /usr/local/etc/apache22/Includes/nictool.conf  http://www.nictool.com/download/nictool.conf
+    fetch -o /usr/local/etc/apache24/Includes/nictool.conf \
+    http://www.nictool.com/download/nictool.conf
 
 ## adjust httpd.conf
 
 Disable mod_unique and enable perl_module
 
-    $EDITOR /usr/local/etc/apache22/httpd.conf
+    $EDITOR /usr/local/etc/apache24/httpd.conf
 
 ## start apache
 
