@@ -38,8 +38,11 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
 
 On the NicTool server, create a system user for the NicTool export process to run as. Then, log into the nt_user account, generate SSH keys, and install the public key in tinydns@ns1:.ssh/authorized_keys. 
 
-    export NTEXPORT=nictool
-    su - $NTEXPORT
+
+    pw user add $NTE_USER -m
+
+    export NTE_USER=nictool
+    su - $NTE_USER
     ssh-keygen -r
     cat .ssh/id_rsa.pub
 
@@ -49,9 +52,9 @@ Copy the contents of the SSH public key and paste it into the tinydns users auth
     ssh-keygen -r
     vi .ssh/authorized_keys
 
-Test by making an SSH connection from $NTEXPORT user account on the NicTool server to the tinydns account on the DNS server.
+Test by making an SSH connection from $NTE_USER user account on the NicTool server to the tinydns account on the DNS server.
 
-    su - $NTEXPORT
+    su - $NTE_USER
     ssh $TINYUSER@$NSNAME
 
 You'll be prompted to accept the remote servers host key. You should then be logged in successfully. This must work in order for updates to happen automatically.
@@ -62,8 +65,8 @@ You'll be prompted to accept the remote servers host key. You should then be log
     cd /usr/local/nictool/$NSNAME
     chown $NTEXPORT ../$NSNAME
     ln -s ../server/bin/nt_export.pl .
-    setuidgid $NTEXPORT ./nt_export.pl
-    setuidgid $NTEXPORT ./nt_export.pl -nsid N
+    setuidgid $NTE_USER ./nt_export.pl
+    setuidgid $NTE_USER ./nt_export.pl -nsid N
 
 The export script will connect to the database, export all the data for the selected NS, compile the 'data' file into data.cdb, and then rsync a copy of data.cdb to the remote NS. If the nictool export user has permission to SSH to the NS as the 'tinydns' user, then the export will likely succeed.
 
