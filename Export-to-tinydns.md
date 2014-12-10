@@ -41,7 +41,7 @@ On the NicTool server, create a system user for the NicTool export process to ru
     export NTE_USER=nictool
     pw user add $NTE_USER -m
     su - $NTE_USER
-    ssh-keygen -r
+    ssh-keygen
     cat .ssh/id_rsa.pub
 
 Copy the contents of the SSH public key and paste it into the tinydns users authorized_keys file on the tinydns server:
