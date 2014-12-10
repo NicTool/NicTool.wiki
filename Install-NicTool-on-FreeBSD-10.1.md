@@ -49,7 +49,7 @@ Make sure the database settings are the same as what you defined in create_table
 ## install nictool Apache vhost declarations
 
     fetch -o /usr/local/etc/apache24/Includes/nictool.conf \
-    http://www.nictool.com/download/nictool.conf
+        http://www.nictool.com/download/nictool-24.conf
 
 ## adjust httpd.conf
 
