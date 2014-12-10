@@ -1,7 +1,7 @@
 ## Install NicTool
 * [NicTool Server](Install-NicToolServer)
 * [NicTool Client](Install-NicToolClient)
-* on [FreeBSD 10](Install-NicTool-on-FreeBSD-10) 
+* on [FreeBSD 10.1](Install-NicTool-on-FreeBSD-10.1)
 * on [CentOS](Install-NicTool-on-CentOS)
 
 ## Install Nameserver
