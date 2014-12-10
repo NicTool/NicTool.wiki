@@ -61,7 +61,7 @@ You'll be prompted to accept the remote servers host key. You should then be log
 
     mkdir -p /usr/local/nictool/$NSNAME
     cd /usr/local/nictool/$NSNAME
-    chown $NTEXPORT ../$NSNAME
+    chown $NTE_USER ../$NSNAME
     ln -s ../server/bin/nt_export.pl .
     setuidgid $NTE_USER ./nt_export.pl
     setuidgid $NTE_USER ./nt_export.pl -nsid N
