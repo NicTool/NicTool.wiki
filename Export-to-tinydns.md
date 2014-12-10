@@ -38,10 +38,8 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
 
 On the NicTool server, create a system user for the NicTool export process to run as. Then, log into the nt_user account, generate SSH keys, and install the public key in tinydns@ns1:.ssh/authorized_keys. 
 
-
-    pw user add $NTE_USER -m
-
     export NTE_USER=nictool
+    pw user add $NTE_USER -m
     su - $NTE_USER
     ssh-keygen -r
     cat .ssh/id_rsa.pub
