@@ -53,7 +53,7 @@ Make sure the database settings are the same as what you defined in create_table
 
 ## adjust httpd.conf
 
-Enable perl_module
+Enable perl_module, mod_ssl, and set ServerName.
 
     $EDITOR /usr/local/etc/apache24/httpd.conf
 
