@@ -53,13 +53,13 @@ Make sure the database settings are the same as what you defined in create_table
 
 ## adjust httpd.conf
 
-Disable mod_unique and enable perl_module
+Enable perl_module
 
     $EDITOR /usr/local/etc/apache24/httpd.conf
 
 ## start apache
 
-    echo 'apache22_enable="YES"' >> /etc/rc.conf
-    service apache22 start
+    echo 'apache24_enable="YES"' >> /etc/rc.conf
+    service apache24 start
 
 Point your web browser at https://my.nictool.host/
