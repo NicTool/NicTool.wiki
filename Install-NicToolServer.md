@@ -40,7 +40,7 @@ This will vary from system to system, and dependent on your OS. A typical config
     
     PerlRequire /usr/local/nictool/server/lib/nictoolserver.conf
     
-    <VirtualHost 127.0.0.1:8082>
+    <VirtualHost *:8082>
         KeepAlive Off
         <Location />
             SetHandler perl-script
@@ -49,7 +49,6 @@ This will vary from system to system, and dependent on your OS. A typical config
         <Location /soap>
             SetHandler perl-script
             PerlResponseHandler Apache::SOAP
-            #PerlResponseHandler Apache2::SOAP
             PerlSetVar dispatch_to "/usr/local/nictool/server, NicToolServer::SOAP"
         </Location>
     </VirtualHost>
@@ -69,7 +68,7 @@ There is a bug in the current version of SOAP::Lite. You may need [this patch](h
 
 ### Restart Apache
 
-    service httpd restart || service apache22 restart
+    service httpd restart || service apache24 restart
 
 ### Optionally Test Installation
 
