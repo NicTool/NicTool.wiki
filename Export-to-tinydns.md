@@ -29,8 +29,8 @@ On the DNS server(s), create a user account for the tinydns DNS server, and then
 
 ### start up tinydns & axfrdns
 
-    ln -s /usr/local/tinydns/$NSNAME /service
-    ln -s /usr/local/axfrdns/$NSNAME /service
+    ln -s /usr/local/tinydns/$NSNAME /service/tinydns-$NSNAME
+    ln -s /usr/local/axfrdns/$NSNAME /service/axfrdns-$NSNAME
 
 ***
 
