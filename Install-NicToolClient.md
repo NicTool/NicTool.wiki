@@ -61,4 +61,4 @@ This will vary dependent on your OS and Apache version. A typical configuration 
 
 ### Restart Apache
 
-    service httpd restart || service apache22 restart
+    service httpd restart || service apache24 restart
