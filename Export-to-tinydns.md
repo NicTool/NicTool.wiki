@@ -47,7 +47,7 @@ On the NicTool server, create a system user for the NicTool export process to ru
 Copy the contents of the SSH public key and paste it into the tinydns users authorized_keys file on the tinydns server:
 
     su - $TINYUSER
-    ssh-keygen -r
+    ssh-keygen
     vi .ssh/authorized_keys
 
 Test by making an SSH connection from $NTE_USER user account on the NicTool server to the tinydns account on the DNS server.
