@@ -1,6 +1,6 @@
 ## Install Dependencies
 
-    pkg install -y perl5 mysql56-server apache24 rsync
+    pkg install -y perl5 mysql55-server apache24 rsync
 
 ## Install NicTool Server & Client
 
