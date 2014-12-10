@@ -48,8 +48,9 @@ This will vary dependent on your OS and Apache version. A typical configuration 
     
         <Directory "/usr/local/nictool/client/htdocs">
             AllowOverride None
-            Order allow,deny
-            Allow from all
+            #Order allow,deny
+            #Allow from all
+            Require all granted
         </Directory>
     </VirtualHost>
 
