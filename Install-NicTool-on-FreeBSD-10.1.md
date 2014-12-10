@@ -8,7 +8,7 @@ Download the latest version of NicTool from the [tnpi.net store](https://www.tnp
 
     mkdir -p /usr/local/nictool
     cd /usr/local/nictool
-    tar -xzf ~matt/NicTool.tar.gz
+    tar -xzf $HOME/NicTool.tar.gz
     tar -xzf server/NicToolServer-2.??.tar.gz
     tar -xzf client/NicToolClient-2.??.tar.gz
     rm -rf client server
