@@ -92,3 +92,27 @@ Adjust the listen-on directive, if necessary, and restart BIND.
     nscd restart
 
 Check your syslog logs (/var/log/[messages|system|etc]) and make sure BIND likes the data. Fix any errors it complains about, and if NicTool still allows errors to be entered, open an issue on the [github issue tracker](https://github.com/msimerson/NicTool/issues?direction=desc&sort=created&state=open) so that the validation can be improved.
+
+## Templates
+
+Paul Hamby contributed support for zone templates. By default, a line such as this is added for each zone:
+
+    zone "example.com"  IN { type master; file "/etc/namedb/master/example.com"; };
+
+Templates provide a way to customize the additions that NicTool makes to named.conf. Templates are configured by creating a 'templates' directory in the BIND export directory (as defined within the NicTool nameserver config). Populate the templates directory with a 'default' template, and/or templates that match specific zone names you wish to customize.
+
+### Example template
+````
+ zone "ZONE" {
+    type master;
+    file "/etc/namedb/master/ZONE";
+    notify yes;
+    also-notify {
+        10.1.1.1;
+    };
+    allow-transfer {
+        10.1.1.1;
+    };
+ };
+````
+Any instances of the keyword ZONE in a template are replaced by the zone name.
