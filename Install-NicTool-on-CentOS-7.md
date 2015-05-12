@@ -51,7 +51,7 @@ Make sure the database settings are the same as what you defined in create_table
 cd /usr/local/nictool/
 cp client/lib/nictoolclient.conf.dist client/lib/nictoolclient.conf
 cp server/lib/nictoolserver.conf.dist server/lib/nictoolserver.conf
-vim server/lib/nictoolserver.conf
+vi server/lib/nictoolserver.conf
 ```
 ### configure apache
 Install a self-signed SSL certificate
@@ -63,7 +63,7 @@ openssl req -x509 -nodes -days 2190 -newkey rsa:2048 -keyout /etc/ssl/private/se
 Install nictool Apache vhost declarations
 ```
 curl -O http://www.nictool.com/download/nictool.conf
-vim nictool.conf
+vi nictool.conf
 mv nictool.conf /etc/httpd/conf.d/z_nictool.conf 
 ```
 restart apache
