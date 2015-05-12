@@ -8,12 +8,14 @@ On CentOS, especially a minimal install, it's helpful to pre-install a few depen
 
 ```
 yum -y install mariadb mariadb-server mariadb-devel
-chkconfig mariadbd on
-service mysqld start
+systemctl enable mariadb
+systemctl start mariadb
+systemctl status mariadb
 
-yum -y install httpd httpd-devel mod_perl mod_perl-devel mod_ssl 
-chkconfig httpd on
-service httpd start
+yum -y install httpd httpd-devel mod_perl mod_perl-devel mod_ssl
+systemctl start httpd
+systemctl enable httpd
+systemctl status httpd
 
 yum -y install curl gcc make gettext gettext-devel rsync libxml2 libxml2-devel
 yum -y install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
