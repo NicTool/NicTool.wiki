@@ -68,5 +68,5 @@ mv nictool.conf /etc/httpd/conf.d/z_nictool.conf
 ```
 restart apache
 ```
-service httpd restart
+systemctl restart httpd
 ```
