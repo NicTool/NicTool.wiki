@@ -12,7 +12,8 @@ systemctl enable mariadb
 systemctl start mariadb
 systemctl status mariadb
 
-yum -y install httpd httpd-devel mod_perl mod_perl-devel mod_ssl
+yum -y install httpd httpd-devel mod_ssl epel-release
+yum -y install mod_perl mod_perl-devel
 systemctl start httpd
 systemctl enable httpd
 systemctl status httpd
