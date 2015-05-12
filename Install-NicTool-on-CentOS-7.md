@@ -70,4 +70,8 @@ mv nictool.conf /etc/httpd/conf.d/z_nictool.conf
 restart apache
 ```
 systemctl restart httpd
+yum -y install policycoreutils-python
+grep httpd /var/log/audit/audit.log | grep denied | audit2allow -M nictool
+semodule -i nictool.pp
+systemctl restart httpd
 ```
