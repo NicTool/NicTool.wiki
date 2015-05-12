@@ -35,7 +35,7 @@ cd ../server; perl Makefile.PL; make; sudo make install clean
 ```
 ### Install NicTool perl dependencies
 ```
-yum -y install perl-CPAN perl-Module-Build
+yum -y install perl-CPAN perl-Module-Build perl-LWP-Protocol-https
 cd /usr/local/nictool/server; perl bin/nt_install_deps.pl
 cd /usr/local/nictool/client; perl bin/install_deps.pl
 ```
