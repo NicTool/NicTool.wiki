@@ -12,8 +12,8 @@ Comment out the two listen-on directives, so that BIND listens on all interfaces
 
 ````
 recursion: no;
-allow-recursion {"none"};
-allow-transfer {"none"};
+allow-recursion { "none"; };
+allow-transfer { "none"; };
 version "NicTool BIND";
 include "/etc/named/master/named.conf.nictool";
 ````
@@ -21,6 +21,8 @@ include "/etc/named/master/named.conf.nictool";
 ## Start it up
 
 ````
+mkdir /etc/named/master
+touch /etc/named/master/named.conf.nictool
 initctl reload-configuration
-initctl start bind
+service named restart
 ````
