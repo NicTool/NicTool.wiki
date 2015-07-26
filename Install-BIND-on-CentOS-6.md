@@ -23,6 +23,6 @@ include "/etc/named/master/named.conf.nictool";
 ````
 mkdir /etc/named/master
 touch /etc/named/master/named.conf.nictool
-initctl reload-configuration
+chkconfig named on
 service named restart
 ````
