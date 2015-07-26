@@ -9,6 +9,7 @@
 * [djbdns on CentOS](Install-djbdns-on-CentOS)
 * [Knot DNS](Install-Knot)
 * [NSD](Install-NSD)
+* [BIND on CentOS 6](Install-BIND-on-CentOS-6)
 
 ## Publish to
 * [tinydns](Export-to-tinydns)
