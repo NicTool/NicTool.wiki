@@ -20,5 +20,7 @@ include "/etc/named/master/named.conf.nictool";
 
 ## Start it up
 
+````
 initctl reload-configuration
 initctl start bind
+````
