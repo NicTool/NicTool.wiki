@@ -24,11 +24,13 @@ Since CentOS is a rpm based system we try and use as many of the provided RPM's 
 we'll install from source (CPAN)
 
 ```
-yum install mysql mysql-server mysql-devel httpd httpd-devel mod_perl mod_perl-devel mod_ssl curl gcc \
-            make gettext gettext-devel rsync libxml2 libxml2-devel perl-Net-IP perl-XML-Parser        \
-            perl-XML-LibXML perl-Digest-HMAC perl-JSON perl-RPC-XML perl-CGI perl-SOAP-Lite perl-CPAN \
-            wget perl-Apache-DBI perl-Params-Validate perl-parent perl-Time-HiRes perl-MIME-Base32    \
-            perl-DBIx-Simple perl-YAML expat 
+yum install mysql mysql-server mysql-devel \
+    httpd httpd-devel mod_perl mod_perl-devel mod_ssl curl wget \
+    gcc make gettext gettext-devel expat \
+    rsync libxml2 libxml2-devel perl-Net-IP perl-XML-Parser \
+    perl-XML-LibXML perl-Digest-HMAC perl-JSON perl-RPC-XML perl-CGI perl-SOAP-Lite perl-CPAN \
+    perl-Apache-DBI perl-Params-Validate perl-parent perl-Time-HiRes perl-MIME-Base32 \
+    perl-DBIx-Simple perl-YAML
 export PERL_MM_USE_DEFAULT=1 
 cpan -i Test::More
 cpan -i BIND::Conf_Parser
