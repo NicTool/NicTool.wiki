@@ -105,6 +105,16 @@ sed -i "s/dns\.example\.net/`hostname |sed 's/\./\\./g'`/g" /etc/httpd/conf.d/z_
 
 Next you need to edit /etc/httpd/conf.d/ssl.conf and remove the default SSL VirtualHost entry.  Edit the file and find the line that starts with ```<VirtualHost _default_:443>```.  Remove it and everything below it until you reach a line matching ```</VirtualHost>```.  Remove that line too.
 
+### Install a self-signed SSL certificate (if necessary)
+
+````
+mkdir /etc/ssl/certs /etc/ssl/private
+chmod o-r /etc/ssl/private
+
+openssl req -x509 -nodes -days 2190 -newkey rsa:2048 \
+   -keyout /etc/ssl/private/server.key -out /etc/ssl/certs/server.crt
+````
+
 ### Start Apache
 
 ```
