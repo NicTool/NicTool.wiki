@@ -3,6 +3,7 @@
 * [NicTool Client](Install-NicToolClient)
 * on [FreeBSD 10.1](Install-NicTool-on-FreeBSD-10.1)
 * on [CentOS](Install-NicTool-on-CentOS)
+* on [Ubuntu](Install-NicTool-on-Ubuntu)
 
 ## Install Nameserver
 * [djbdns on FreeBSD](Install-djbdns-on-FreeBSD)
