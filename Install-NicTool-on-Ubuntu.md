@@ -9,8 +9,6 @@ On Ubuntu Server, it helps to pre-install a few dependencies.
 
 ```
 apt-get install mysql-client mysql-server
-chkconfig mysqld on
-service mysqld start
 
 apt-get -y install httpd httpd-devel mod_perl mod_perl-devel mod_ssl 
 chkconfig httpd on
