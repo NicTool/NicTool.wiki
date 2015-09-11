@@ -8,14 +8,14 @@ apt-get update
 On Ubuntu Server, it helps to pre-install a few dependencies.
 
 ```
-apt-get install mysql-client mysql-server
+apt-get install -y mysql-client mysql-server
 
-apt-get -y install httpd httpd-devel mod_perl mod_perl-devel mod_ssl 
+apt-get install -y httpd mod_perl mod_perl-devel mod_ssl 
 chkconfig httpd on
 service httpd start
 
-apt-get -y install curl gcc make gettext gettext-devel rsync libxml2 libxml2-devel
-apt-get -y install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
+apt-get install -y curl gcc make gettext rsync libxml2
+apt-get install -y perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
 ```
 
 ### Install NicTool Server & Client
