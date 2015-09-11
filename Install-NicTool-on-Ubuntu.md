@@ -12,7 +12,7 @@ apt-get install -y mysql-client mysql-server
 apt-get install -y apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev
 
 apt-get install -y curl gcc make gettext rsync libxml2
-apt-get install -y perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
+apt-get install -y libnet-ip-perl libxml-parser-perl libxml-libxml-perl libdigest-hmac-perl
 ```
 
 ### Install NicTool Server & Client
