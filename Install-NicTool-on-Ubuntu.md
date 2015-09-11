@@ -9,7 +9,7 @@ On Ubuntu Server, it helps to pre-install a few dependencies.
 
 ```
 apt-get install -y mysql-client mysql-server
-apt-get install -y apache2 libapache2-mod-perl2
+apt-get install -y apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev
 
 apt-get install -y curl gcc make gettext rsync libxml2
 apt-get install -y perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC
