@@ -1,4 +1,4 @@
-### Update Ubuntu
+### Update Ubuntu 14.04
 
 ```
 apt-get update
