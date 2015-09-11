@@ -8,7 +8,7 @@ apt-get update
 On Ubuntu Server, it helps to pre-install a few dependencies.
 
 ```
-apt-get install mysql mysql-server mysql-devel
+apt-get install mysql-client mysql-server
 chkconfig mysqld on
 service mysqld start
 
