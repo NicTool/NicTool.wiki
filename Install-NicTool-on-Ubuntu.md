@@ -30,7 +30,7 @@ cd ../server; perl Makefile.PL; make; sudo make install clean
 ```
 ### Install NicTool perl dependencies
 ```
-apt-get -y install libmodule-build-perl
+apt-get -y install libmodule-build-perl libmime-base32-perl libbind-confparser-perl
 cd /usr/local/nictool/server; perl bin/nt_install_deps.pl
 cd /usr/local/nictool/client; perl bin/install_deps.pl
 ```
