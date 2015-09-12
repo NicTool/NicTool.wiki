@@ -65,5 +65,6 @@ mv nictool.conf /etc/apache2/sites-enabled/
 ```
 restart apache
 ```
+sudo a2enmod ssl
 service apache2 restart
 ```
