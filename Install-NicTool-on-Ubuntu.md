@@ -61,7 +61,7 @@ Install nictool Apache vhost declarations
 ```
 wget http://www.nictool.com/download/nictool.conf
 vim nictool.conf
-mv nictool.conf /etc/httpd/conf.d/z_nictool.conf 
+mv nictool.conf /etc/apache2/sites-enabled/
 ```
 restart apache
 ```
