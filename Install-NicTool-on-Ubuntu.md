@@ -65,5 +65,5 @@ mv nictool.conf /etc/apache2/sites-enabled/
 ```
 restart apache
 ```
-service httpd restart
+service apache2 restart
 ```
