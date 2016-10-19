@@ -1,7 +1,8 @@
-### Update Ubuntu 14.04
+### Update Ubuntu 16.04
 
 ```
 apt-get update
+apt-get upgrade
 ```
 
 ### Install Dependencies
