@@ -60,7 +60,7 @@ openssl req -x509 -nodes -days 2190 -newkey rsa:2048 -keyout /etc/ssl/private/se
 ```
 Install nictool Apache vhost declarations
 ```
-wget http://www.nictool.com/download/nictool.conf
+wget http://www.nictool.com/download/nictool-24.conf
 vim nictool.conf
 mv nictool.conf /etc/apache2/sites-enabled/
 ```
