@@ -9,7 +9,7 @@ apt-get upgrade
 On Ubuntu Server, it helps to pre-install a few dependencies.
 
 ```
-apt-get install -y mysql-client mysql-server libdbix-simple-perl
+apt-get install -y mysql-client mysql-server libdbix-simple-perl libdbd-mysql-perl
 apt-get install -y apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev libapache-dbi-perl
 
 apt-get install -y curl gcc make gettext rsync libxml2
