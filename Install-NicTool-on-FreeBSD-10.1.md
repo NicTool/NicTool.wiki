@@ -59,7 +59,7 @@ Enable perl_module, mod_ssl, and set ServerName.
 
 ## start apache
 
-    echo 'apache24_enable="YES"' >> /etc/rc.conf
+    sysrc apache24_enable=YES
     service apache24 start
 
 Point your web browser at https://my.nictool.host/
