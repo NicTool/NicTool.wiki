@@ -25,19 +25,14 @@
     axfrdns-conf tinydns tinydns /usr/local/axfrdns-nsN /usr/local/tinydns-nsN IP
 
 
-## Configure start script on RedHat Enterprise 6 / CentOS 6
+## Check that svscan is running
 
-Remove the added line from /etc/inittab.
+and readproctitle has no errors:
 
-    cd /etc/init
+    # ps ax | egrep '(svscan|readproc)'
+    13019 ?        Ss     0:00 /bin/sh /command/svscanboot
+    13021 ?        S      0:00 svscan /service
+    13022 ?        S      0:00 readproctitle service errors: ..............................................
 
-create a new file called svscan.conf, and put the following contents in:
 
-    start on runlevel [12345]
-    respawn
-    exec /command/svscanboot
 
-Tell init to re-read its configuration and start svscanboot:
-
-    initctl reload-configuration
-    initctl start svscan
