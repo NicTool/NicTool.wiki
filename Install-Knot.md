@@ -1,4 +1,4 @@
-### Install on FreeBSD 10.2
+### Install on FreeBSD 10
 
     pkg install knot1
     echo 'knot_enable="YES"' >> /etc/rc.conf
