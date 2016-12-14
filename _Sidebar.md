@@ -6,8 +6,10 @@
 * on Ubuntu [14](Install-NicTool-on-Ubuntu) [16](Install-NicTool-on-Ubuntu-16)
 
 ## Install Nameserver
-* [djbdns on FreeBSD](Install-djbdns-on-FreeBSD)
-* [djbdns on CentOS](Install-djbdns-on-CentOS)
+* djbdns on:
+    * [FreeBSD](Install-djbdns-on-FreeBSD)
+    * [CentOS](Install-djbdns-on-CentOS)
+    * [Debian](Install-djbdns-on-Debian)
 * [Knot DNS](Install-Knot)
 * [NSD](Install-NSD)
 * [BIND on CentOS 6](Install-BIND-on-CentOS-6)
