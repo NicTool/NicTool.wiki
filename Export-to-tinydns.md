@@ -2,7 +2,7 @@
 
 [Djbdns](http://cr.yp.to/djbdns.html) or [n-djbnds](http://pjp.dgplug.org/ndjbdns/) needs to be installed on the NicTool server and on each DNS server. No patches are necessary when building djbdns. NicTool's export routines use tinydns' generic record format to publish DNS records that tinydns doesn't natively support (SPF, SRV, AAAA, LOC, NAPTR, SSHFP). The djbdns IPv6 patch is not necessary to publish AAAA records, but it **is necessary** to bind tinydns to an IPv6 address.
 
-Instructions are available for installing djbdns on [FreeBSD](Install-djbdns-on-FreeBSD) and [CentOS](Install-djbdns-on-CentOS).
+Instructions are available for installing djbdns on [FreeBSD](Install-djbdns-on-FreeBSD), [Debian](Install-djbdns-on-Debian) and [CentOS](Install-djbdns-on-CentOS).
 
 ## Create the tinydns service
 
