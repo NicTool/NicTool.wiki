@@ -2,7 +2,7 @@
 * [NicTool Server](Install-NicToolServer)
 * [NicTool Client](Install-NicToolClient)
 * on [FreeBSD 10.1](Install-NicTool-on-FreeBSD-10.1)
-* on [CentOS](Install-NicTool-on-CentOS)
+* on CentOS [6](Install-NicTool-on-CentOS), [7](Install-NicTool-on-CentOS-7)
 * on Ubuntu [14](Install-NicTool-on-Ubuntu), [16](Install-NicTool-on-Ubuntu-16)
 
 ## Install Nameserver
