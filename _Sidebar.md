@@ -8,7 +8,7 @@
 ## Install Nameserver
 * djbdns on:
     * [FreeBSD](Install-djbdns-on-FreeBSD)
-    * [CentOS](Install-djbdns-on-CentOS)
+    * CentOS [6](Install-djbdns-on-CentOS), [7](Install-djbdns-on-CentOS-7)
     * [Debian](Install-djbdns-on-Debian)
 * [Knot DNS](Install-Knot)
 * [NSD](Install-NSD)
