@@ -29,8 +29,9 @@ axfrdns-conf tinydns tinydns /usr/local/axfrdns-nsN /usr/local/tinydns-nsN IP
 
 ## Configure start script on RedHat Enterprise 7 / CentOS 7
 
-1. Remove the added line from /etc/inittab.
-2. Create a systemd config file
+### 1. Remove the added line from /etc/inittab.
+### 2. Create a systemd config file
+
 ```sh
 tee /lib/systemd/system/daemontools.service <<EO_CONF
 [Unit]
@@ -45,7 +46,15 @@ Restart=always
 WantedBy=multi-user.target
 EO_CONF
 ```
-3. symlink the service:
-`ln -s /lib/systemd/system/daemontools.service /etc/systemd/system/multi-user.target.wants/daemontools.service`
-4. Tell systemd to load the new service
-`systemd-run /lib/systemd/system/daemontools.service`
+
+### 3. symlink the service:
+
+```sh
+ln -s /lib/systemd/system/daemontools.service /etc/systemd/system/multi-user.target.wants/daemontools.service
+```
+
+### 4. Tell systemd to load the new service
+
+```sh
+systemd-run /lib/systemd/system/daemontools.service
+```
