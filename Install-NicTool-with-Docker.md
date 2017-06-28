@@ -14,7 +14,9 @@ This creates a new bridge network called "nictool" (you can choose another name 
 
 This step is required __before__ you set up the container for NicTool.
 
-As NicTool depends on MySQL, a separate container will need to be run for the database. For compatibility reasons, the 5.5 tag of [the official MySQL docker image](https://hub.docker.com/_/mysql/) is used. 5.6 may work, but 5.7 [does not work yet](https://github.com/msimerson/NicTool/issues/143).
+As NicTool depends on MySQL, a separate container will need to be run for the database. Alternatively, the container can just talk to a pre-existing MySQL installation. This guide covers running a MySQL container alongside the NicTool container.
+
+For compatibility reasons, the 5.5 tag of [the official MySQL docker image](https://hub.docker.com/_/mysql/) is used. 5.6 may work, but 5.7 [does not work yet](https://github.com/msimerson/NicTool/issues/143).
 
 While the MySQL image creates volumes on its own when you first run it as a container, it's a little more sane to create a named volume for the container to use rather than using the default.
 
@@ -28,14 +30,14 @@ The final step before running the database container is choosing a MySQL root pa
 
     sudo docker run -d -v nt_data:/var/lib/mysql --net=nictool --name=nictool_db -e MYSQL_ROOT_PASSWORD=my-secret-pw mysql:5.5
 
-There's a lot going on with this command, so the options will be outlined below for clarity.
+There's a lot going on with this command, so the options will be outlined below for clarity. When you run this in production, some of these options you're going to want to keep track of.
 
 * `docker run` - Runs a container on a specified image. If the image is not found locally it will be pulled from Docker Hub.
 * `-d` - Runs the container in detached mode.
 * `-v nt_data:/var/lib/mysql` - Maps the `nt_data` named volume to `/var/lib/mysql` within the container.
 * `--net=nictool` - Connects the container to the `nictool` network.
-* `--name=nictool_db` - Sets the container's name. If left out, a name will be automatically chosen.
-* `-e MYSQL_ROOT_PASSWORD=my-secret-pw` - Sets the `MYSQL_ROOT_PASSWORD` environment variable to `my-secret-pw` and passes it into the container.
+* `--name=nictool_db` - Sets the container's name. If left out, a name will be automatically chosen. __Keep track of this for production__
+* `-e MYSQL_ROOT_PASSWORD=my-secret-pw` - Sets the `MYSQL_ROOT_PASSWORD` environment variable to `my-secret-pw` and passes it into the container. __Keep track of this for production__.
 * `mysql:5.5` - Specifies the name of the image and its tag, which is 5.5. If the tag is left out, the `latest` tag is implied.
 
 If all goes well, you should have your database container up and running. Verify with `docker ps`.
@@ -53,10 +55,12 @@ During the build, the NicTool Dockerfile does the following things for you:
 * Generates a self-signed SSL certificate + key
 * Runs Apache2 in the foreground.
 
+### The `nt_vars` File
+
 The Dockerfile uses some environment variables that are copied to the image and sourced during the build process. These variables are stored in a file called `nt_vars` - this file __must exist__ in the same directory as the Dockerfile or the build will fail. After the variables are used, the file is deleted from the image and the variables are unset. Here's a list of each environment variable and what it needs to be set to:
 
-* `DB_HOSTNAME` - the hostname of the database
-* `MYSQL_ROOT_PASSWORD` - the root password for the database
+* `DB_HOSTNAME` - the hostname of the database (the value set for this __MUST__ match the container name you specified for your database earlier)
+* `MYSQL_ROOT_PASSWORD` - the MySQL root password (the value set for this __MUST__ match the `MYSQL_ROOT_PASSWORD` environment variable you used when you started your MySQL container)
 * `NICTOOL_DB_NAME` - the name for the NicTool database
 * `NICTOOL_DB_USER` - the MySQL user for the NicTool database
 * `NICTOOL_DB_USER_PASSWORD` - the password for the MySQL user for the NicTool database
@@ -69,3 +73,43 @@ The Dockerfile uses some environment variables that are copied to the image and 
 * `CERT_ORG` - the name of the organization for the SSL certificate
 * `CERT_OU` - the organizational unit of the organization for the SSL certificate
 * `CERT_EMAIL` - the e-mail address for the SSL certificate
+
+Here's an example of a complete `nt_vars` file:
+
+    DB_HOSTNAME="nictool_db"
+    MYSQL_ROOT_PASSWORD="sup3rs3kr1t"
+    NICTOOL_DB_NAME="nictool"
+    NICTOOL_DB_USER="nictool"
+    NICTOOL_DB_USER_PASSWORD="n1ct00l!"
+    ROOT_USER_EMAIL="jensenja@gmail.com"
+    ROOT_USER_PASSWORD="d3adb33f"
+    CERT_CN="dns-manage.jensen.home"
+    CERT_COUNTRY="US"
+    CERT_STATE="Virginia"
+    CERT_LOCALITY="Herndon"
+    CERT_ORG="JJ Inc."
+    CERT_OU="IT"
+    CERT_EMAIL="jensenja@gmail.com"
+
+    export DB_HOSTNAME
+    export MYSQL_ROOT_PASSWORD
+    export NICTOOL_DB_NAME
+    export NICTOOL_DB_USER
+    export NICTOOL_DB_USER_PASSWORD
+    export ROOT_USER_EMAIL
+    export ROOT_USER_PASSWORD
+    export CERT_CN
+    export CERT_COUNTRY
+    export CERT_STATE
+    export CERT_LOCALITY
+    export CERT_ORG
+    export CERT_OU
+    export CERT_EMAIL
+
+### Other Configuration Files
+
+In addition to the `nt_vars` file, a couple other files are required alongside the Dockerfile:
+
+* `nictool.conf` - the Apache vhost declarations for NicTool. You __MUST__ edit this to change the `ServerName` directives to fit your environment.
+* `nictoolclient.conf` - NicTool client configuration. You *can* edit this, but the defaults are usually fine.
+* `nictoolserver.conf` - NicTool server configuration. You __MUST__ edit this to reflect your database connection settings.
