@@ -1,6 +1,6 @@
 # Overview
 
-This guide will go into how to build and run NicTool with the Dockerfile in the repo. This is not intended to be a tutorial on Docker. Also, I opted not to use Docker Compose for this - doing so can be left up to the reader.
+This guide will go into how to build and run NicTool with the Dockerfile in the repo. This is not intended to be a tutorial on Docker itself and doesn't cover installation and set up of Docker. Also, I opted not to use Docker Compose for this - doing so can be left up to the reader.
 
 ## Set Up Networking
 
@@ -12,9 +12,11 @@ This creates a new bridge network called "nictool" (you can choose another name 
 
 ## Set Up the Database
 
+This step is required __before__ you set up the container for NicTool.
+
 As NicTool depends on MySQL, a separate container will need to be run for the database. For compatibility reasons, the 5.5 tag of [the official MySQL docker image](https://hub.docker.com/_/mysql/) is used. 5.6 may work, but 5.7 [does not work yet](https://github.com/msimerson/NicTool/issues/143).
 
-While the MySQL image creates volumes on its own when you first run it, it's a little more sane to create a named volume for the container to use rather than using the default.
+While the MySQL image creates volumes on its own when you first run it as a container, it's a little more sane to create a named volume for the container to use rather than using the default.
 
     sudo docker volume create nt_data
 
@@ -31,7 +33,39 @@ There's a lot going on with this command, so the options will be outlined below 
 * `docker run` - Runs a container on a specified image. If the image is not found locally it will be pulled from Docker Hub.
 * `-d` - Runs the container in detached mode.
 * `-v nt_data:/var/lib/mysql` - Maps the `nt_data` named volume to `/var/lib/mysql` within the container.
-* `--net=nictool` - Connects the container to the `nictool` bridged network.
+* `--net=nictool` - Connects the container to the `nictool` network.
 * `--name=nictool_db` - Sets the container's name. If left out, a name will be automatically chosen.
 * `-e MYSQL_ROOT_PASSWORD=my-secret-pw` - Sets the `MYSQL_ROOT_PASSWORD` environment variable to `my-secret-pw` and passes it into the container.
 * `mysql:5.5` - Specifies the name of the image and its tag, which is 5.5. If the tag is left out, the `latest` tag is implied.
+
+If all goes well, you should have your database container up and running. Verify with `docker ps`.
+
+__NOTE__: No port mappings have been performed here because the assumption is that only NicTool will talk to this database over the `nictool` bridge network, but if desired you can expose TCP:3306 in order to access the database from elsewhere outside the docker host.
+
+## Set Up NicTool
+
+During the build, the NicTool Dockerfile does the following things for you:
+* Runs Debian 9 as a base
+* Installs any system dependencies for running NicTool
+* Sets up the NicTool database
+* Creates a `nictool` user
+* Generates an SSH key for the `nictool` user to be installed in `authorized_keys` on your DNS servers
+* Generates a self-signed SSL certificate + key
+* Runs Apache2 in the foreground.
+
+The Dockerfile uses some environment variables that are copied to the image and sourced during the build process. These variables are stored in a file called `nt_vars` - this file __must exist__ in the same directory as the Dockerfile or the build will fail. After the variables are used, the file is deleted from the image and the variables are unset. Here's a list of each environment variable and what it needs to be set to:
+
+* `DB_HOSTNAME` - the hostname of the database
+* `MYSQL_ROOT_PASSWORD` - the root password for the database
+* `NICTOOL_DB_NAME` - the name for the NicTool database
+* `NICTOOL_DB_USER` - the MySQL user for the NicTool database
+* `NICTOOL_DB_USER_PASSWORD` - the password for the MySQL user for the NicTool database
+* `ROOT_USER_EMAIL` - the e-mail address for the root user of the NicTool Web UI
+* `ROOT_USER_PASSWORD` - the password for the root user of the NicTool Web UI
+* `CERT_CN` - the common name for the SSL certificate (eg nictool.example.com)
+* `CERT_COUNTRY` - 2-letter country code for the SSL certificate
+* `CERT_STATE` - state/province for the SSL certificate
+* `CERT_LOCALITY` - city name/locality for the SSL certificate
+* `CERT_ORG` - the name of the organization for the SSL certificate
+* `CERT_OU` - the organizational unit of the organization for the SSL certificate
+* `CERT_EMAIL` - the e-mail address for the SSL certificate
