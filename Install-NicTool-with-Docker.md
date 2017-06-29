@@ -1,3 +1,7 @@
+# __IMPORTANT__
+
+This guide is unfinished. When completed, this message will be removed.
+
 # Overview
 
 This guide will go into how to build and run NicTool with the Dockerfile in the repo. This is not intended to be a tutorial on Docker itself and doesn't cover installation and set up of Docker. Also, I opted not to use Docker Compose for this - doing so can be left up to the reader.
