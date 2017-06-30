@@ -16,7 +16,7 @@ Here are performance comparisons of different DNS servers:
 
 ### DNS service providers
 
-DynECT support is new in 2014.
+DynECT support was added in 2014.
 
 * [DynECT](Export-to-DynECT-Managed-DNS)
 
