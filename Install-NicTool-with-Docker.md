@@ -122,8 +122,16 @@ In addition to the `nt_vars` file, a couple other files are required alongside t
 
 In order for `create_tables.pl` to run when you build the NicTool image for the first time, you'll need to attach it to the bridge network you created earlier. You can do this on the command line.
 
-    docker build --network=nictool -t nictool-web .
+    sudo docker build --network=nictool -t nictool-web .
 
 It's assumed that you run this within the same directory as the Dockerfile and the required configuration files (`nt_vars`, `nictool.conf`, `nictoolclient.conf`, `nictoolserver.conf`). The `-t nictool-web` specifies the tag for the created docker image.
 
 Close to the end of the build process, you'll need to copy the SSH public key for use in setting up your nameservers that NicTool will communicate with.
+
+### Running the Image
+
+After the build process completes, fire up the image, exposing 80 and 443. You'll also need to attach it to your bridge network so the webserver can communicate with the database server.
+
+    sudo docker run -d -p 80:80 -p 443:443 --net=nictool --name=nictool-web nictool-web
+
+You should now be able to access NicTool in a browser by accessing the IP or FQDN of your Docker host.
