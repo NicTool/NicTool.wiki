@@ -51,7 +51,7 @@ __NOTE__: No port mappings have been performed here because the assumption is th
 ## Set Up NicTool
 
 During the build, the NicTool Dockerfile does the following things for you:
-* Runs Debian 9 as a base
+* Runs Debian 8.8 as a base
 * Installs any system dependencies for running NicTool
 * Sets up the NicTool database
 * Creates a `nictool` user
@@ -64,7 +64,7 @@ During the build, the NicTool Dockerfile does the following things for you:
 The Dockerfile uses some environment variables that are copied to the image and sourced during the build process. These variables are stored in a file called `nt_vars` - this file __must exist__ in the same directory as the Dockerfile or the build will fail. After the variables are used, the file is deleted from the image and the variables are unset. Here's a list of each environment variable and what it needs to be set to:
 
 * `DB_HOSTNAME` - the hostname of the database (the value set for this __MUST__ match the container name you specified for your database earlier)
-* `MYSQL_ROOT_PASSWORD` - the MySQL root password (the value set for this __MUST__ match the `MYSQL_ROOT_PASSWORD` environment variable you used when you started your MySQL container)
+* `DB_ROOT_PASSWORD` - the MySQL root password (the value set for this __MUST__ match the `MYSQL_ROOT_PASSWORD` environment variable you used when you started your MySQL container)
 * `NICTOOL_DB_NAME` - the name for the NicTool database
 * `NICTOOL_DB_USER` - the MySQL user for the NicTool database
 * `NICTOOL_DB_USER_PASSWORD` - the password for the MySQL user for the NicTool database
@@ -80,8 +80,8 @@ The Dockerfile uses some environment variables that are copied to the image and 
 
 Here's an example of a complete `nt_vars` file:
 
-    DB_HOSTNAME="nictool_db"
-    MYSQL_ROOT_PASSWORD="sup3rs3kr1t"
+    DB_HOSTNAME="nictool-db"
+    DB_ROOT_PASSWORD="sup3rs3kr1t"
     NICTOOL_DB_NAME="nictool"
     NICTOOL_DB_USER="nictool"
     NICTOOL_DB_USER_PASSWORD="n1ct00l!"
@@ -96,7 +96,7 @@ Here's an example of a complete `nt_vars` file:
     CERT_EMAIL="jensenja@gmail.com"
 
     export DB_HOSTNAME
-    export MYSQL_ROOT_PASSWORD
+    export DB_ROOT_PASSWORD
     export NICTOOL_DB_NAME
     export NICTOOL_DB_USER
     export NICTOOL_DB_USER_PASSWORD
@@ -117,3 +117,13 @@ In addition to the `nt_vars` file, a couple other files are required alongside t
 * `nictool.conf` - the Apache vhost declarations for NicTool. You __MUST__ edit this to change the `ServerName` directives to fit your environment.
 * `nictoolclient.conf` - NicTool client configuration. You *can* edit this, but the defaults are usually fine.
 * `nictoolserver.conf` - NicTool server configuration. You __MUST__ edit this to reflect your database connection settings.
+
+### Building the Image
+
+In order for `create_tables.pl` to run when you build the NicTool image for the first time, you'll need to attach it to the bridge network you created earlier. You can do this on the command line.
+
+    docker build --network=nictool -t nictool-web .
+
+It's assumed that you run this within the same directory as the Dockerfile and the required configuration files (`nt_vars`, `nictool.conf`, `nictoolclient.conf`, `nictoolserver.conf`). The `-t nictool-web` specifies the tag for the created docker image.
+
+Close to the end of the build process, you'll need to copy the SSH public key for use in setting up your nameservers that NicTool will communicate with.
