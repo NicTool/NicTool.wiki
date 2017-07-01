@@ -124,7 +124,7 @@ In order for `create_tables.pl` to run when you build the NicTool image for the 
 
     sudo docker build --network=nictool -t nictool-web .
 
-It's assumed that you run this within the same directory as the Dockerfile and the required configuration files (`nt_vars`, `nictool.conf`, `nictoolclient.conf`, `nictoolserver.conf`). The `-t nictool-web` specifies the tag for the created docker image.
+It's assumed that you run this within the same directory as the Dockerfile and the required configuration files (`nt_vars`, `nictool.conf`, `nictoolclient.conf`, `nictoolserver.conf`). The `-t nictool-web` specifies the tag for the created docker image. Since there's no specified version (eg `nictool-web:1.0`) then the `latest` tag is implied here.
 
 Close to the end of the build process, you'll need to copy the SSH public key for use in setting up your nameservers that NicTool will communicate with.
 
