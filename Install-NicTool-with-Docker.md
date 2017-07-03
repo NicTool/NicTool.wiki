@@ -4,7 +4,13 @@ This guide is unfinished. When completed, this message will be removed.
 
 # Overview
 
-This guide will go into how to build and run NicTool with the Dockerfile in the repo. This is not intended to be a tutorial on Docker itself and doesn't cover installation and set up of Docker. Also, I opted not to use Docker Compose for this - doing so can be left up to the reader.
+This guide will go into how to build and run NicTool with the Dockerfiles in the repo. This is not intended to be a tutorial on Docker itself and doesn't cover installation and set up of Docker. At the end of this guide, an example using Docker Compose to coordinate running of the individual components is included.
+
+This guide separates the responsibilities of NicTool into three main components/containers:
+
+* `web` - The web components of NicTool, running both the client and server with Apache2 in a single container.
+* `db` - The MySQL database.
+* `export` - The NicTool exporter service.
 
 ## Set Up Networking
 
@@ -126,12 +132,12 @@ In order for `create_tables.pl` to run when you build the NicTool image for the 
 
 It's assumed that you run this within the same directory as the Dockerfile and the required configuration files (`nt_vars`, `nictool.conf`, `nictoolclient.conf`, `nictoolserver.conf`). The `-t nictool-web` specifies the tag for the created docker image. Since there's no specified version (eg `nictool-web:1.0`) then the `latest` tag is implied here.
 
-Close to the end of the build process, you'll need to copy the SSH public key for use in setting up your nameservers that NicTool will communicate with.
-
 ### Running the Image
 
 After the build process completes, fire up the image, exposing 80 and 443. You'll also need to attach it to your bridge network so the webserver can communicate with the database server.
 
     sudo docker run -d -p 80:80 -p 443:443 --net=nictool --name=nictool-web nictool-web
 
-You should now be able to access NicTool in a browser by accessing the IP or FQDN of your Docker host.
+You should now be able to access NicTool in a browser by accessing the IP or FQDN of your Docker host. __Note__: If you also want to expose the port for the SOAP API from the container to the Docker host, you could add another `-p 8082:8082` flag to the commandline.
+
+## Set up the Exporter
