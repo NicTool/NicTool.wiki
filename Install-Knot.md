@@ -12,7 +12,7 @@
 
 ### Enable startup
 
-    echo 'knot_enable="YES"' >> /etc/rc.conf
+    sysrc knot_enable=YES
 
 ## Configure
 
