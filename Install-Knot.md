@@ -27,11 +27,12 @@ Within the zone { } section of the knot.conf file, include the knot.conf.nictool
 
 ### Knot v2
 
-Add this line to the top of /usr/local/etc/knot/knot.conf:
+Add this line to the top of knot.conf:
 
+    $EDITOR /usr/local/etc/knot/knot.conf
     include: /home/knot/data/knot.conf.nictool
 
-Make sure to set the ENV variable to NT_EXPORT_KNOT_VERSION=2 in your export process.
+Be sure to set the ENV variable to NT_EXPORT_KNOT_VERSION=2 in your export process.
 
 ## Start
 
