@@ -6,11 +6,10 @@ This guide is unfinished. When completed, this message will be removed.
 
 This guide will go into how to build and run NicTool with the Dockerfiles in the repo. This is not intended to be a tutorial on Docker itself and doesn't cover installation and set up of Docker. At the end of this guide, an example using Docker Compose to coordinate running of the individual components is included.
 
-This guide separates the responsibilities of NicTool into three main components/containers:
+This guide separates the responsibilities of NicTool into two main components/containers:
 
-* `web` - The web components of NicTool, running both the client and server with Apache2 in a single container.
+* `web` - The web components of NicTool, running both the client, server and exporter with Apache2 in a single container. `supervisord` is used to handle both Apache and cron processes.
 * `db` - The MySQL database.
-* `export` - The NicTool exporter service.
 
 ## Set Up Networking
 
@@ -139,5 +138,3 @@ After the build process completes, fire up the image, exposing 80 and 443. You'l
     sudo docker run -d -p 80:80 -p 443:443 --net=nictool --name=nictool-web nictool-web
 
 You should now be able to access NicTool in a browser by accessing the IP or FQDN of your Docker host. __Note__: If you also want to expose the port for the SOAP API from the container to the Docker host, you could add another `-p 8082:8082` flag to the commandline.
-
-## Set up the Exporter
