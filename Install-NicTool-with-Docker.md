@@ -148,6 +148,35 @@ You should now be able to access NicTool in a browser by accessing the IP or FQD
 
 Once the image is running, log into the NicTool web UI with the `root` user and password, then delete the default configured nameservers, and add your own.
 
-### Automated Exports
+### Automated Exports / Nameserver Setup
 
-As mentioned previously, `cron` is used to push data out to configured nameservers. During the build, the following is do
+(The following assumes Debian and no previous nictool user)
+
+As mentioned previously, `cron` is used to push data out to configured nameservers. Make sure there's a `nictool` account and you update its `~/.ssh/authorized_keys`. If running BIND, you'll want to make sure the user is also in the `bind` group (and also make sure your permissions are good for the data directory you set for the nameserver in the web UI).
+
+    export NTE_USER=nictool
+    adduser $NTE_USER
+    usermod -a -G bind $NTE_USER
+
+If you want, you can also __add this to the bottom__ of `/etc/ssh/sshd_config` to prevent password-based auth as the `nictool` user.
+
+    Match user nictool
+    PasswordAuthentication no
+
+Now you can set up `authorized_keys` and paste in the dumped public key from the image build.
+
+    su - -s /bin/bash nictool
+    ssh-keygen
+    vim .ssh/authorized_keys
+    chmod 600 .ssh/authorized_keys
+
+That should wrap up any setup needed on the nameservers.
+
+The rest of the steps to turn on automated exports involve modifying the Makefiles for your configured nameservers within the container itself.
+
+    docker exec -it nictool-web /bin/bash
+
+    nano /usr/local/nictool/ns1/data-{NAMESERVER}/Makefile
+    nano /usr/local/nictool/ns2/data-{NAMESERVER}/Makefile
+
+Where here `{NAMESERVER}` is the FQDN of the nameserver you configured in the web UI. From here on out (and using BIND as an example) just uncomment the rsync/ssh targets and you should be good to go.
