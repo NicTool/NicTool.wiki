@@ -64,7 +64,6 @@ During the build, the NicTool Dockerfile does the following things for you:
 * Copies two `run` scripts for two nameservers for automated exports via cron (more on this later)
 * Installs the crontab for the automated exports
 * Generates an SSH key for the `nictool` user to be installed in `authorized_keys` on your DNS servers
-* Runs Apache2 and cron via supervisord.
 
 ### The `nt_vars` File
 
