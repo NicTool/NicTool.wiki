@@ -33,10 +33,6 @@ While the MySQL image creates volumes on its own when you first run it as a cont
 
 This creates a volume named `nt_data` - the absolute path on the Docker host will be `/var/lib/docker/volumes/nt_data/_data` - when we start the container, we'll tell it to map our named volume to `/var/lib/mysql` in the container. This essentially allows database data to persist across container stops/starts etc.
 
-While we're creating volumes, we're going to want to create another one to map to the `nictool` directory so we can easily modify any configuration files if we add new nameservers later.
-
-    sudo docker volume create nt_conf
-
 __WARNING__: With MySQL, starting a new database container that maps to an existing volume with data in it will likely cause the new database container to crash.
 
 The final step before running the database container is choosing a MySQL root password. Per the docs for the official MySQL Docker image, this is a required environment variable that must be passed to the container the first time it's run. Once you've chosen a password, start the container.
@@ -64,8 +60,11 @@ During the build, the NicTool Dockerfile does the following things for you:
 * Installs any system dependencies for running NicTool
 * Sets up the NicTool database
 * Creates a `nictool` user
+* Generates a self-signed SSL certificate that Apache will use for NicTool
+* Copies two `run` scripts for two nameservers for automated exports via cron (more on this later)
+* Installs the crontab for the automated exports
 * Generates an SSH key for the `nictool` user to be installed in `authorized_keys` on your DNS servers
-* Runs Apache2 in the foreground.
+* Runs Apache2 and cron via supervisord.
 
 ### The `nt_vars` File
 
@@ -78,6 +77,13 @@ The Dockerfile uses some environment variables that are copied to the image and 
 * `NICTOOL_DB_USER_PASSWORD` - the password for the MySQL user for the NicTool database
 * `ROOT_USER_EMAIL` - the e-mail address for the root user of the NicTool Web UI
 * `ROOT_USER_PASSWORD` - the password for the root user of the NicTool Web UI
+* `CERT_CN` - The CN (FQDN) for the self-signed SSL cert
+* `CERT_COUNTRY` - The two-letter country code for the self-signed SSL cert
+* `CERT_STATE` - The state/province for the self-signed SSL cert
+* `CERT_LOCALITY` - The city/locality for the self-signed SSL cert
+* `CERT_ORG` - The company name for the self-signed SSL cert
+* `CERT_OU` - The organizational unit for the self-signed SSL cert
+* `CERT_EMAIL` - The email address to be used for the self-signed SSL cert
 
 Here's an example of a complete `nt_vars` file:
 
@@ -88,6 +94,13 @@ Here's an example of a complete `nt_vars` file:
     NICTOOL_DB_USER_PASSWORD="n1ct00l!"
     ROOT_USER_EMAIL="nobody@example.com"
     ROOT_USER_PASSWORD="d3adb33f"
+    CERT_CN="nictool-web.example.com"
+    CERT_COUNTRY="US"
+    CERT_STATE="Virginia"
+    CERT_LOCALITY="Richmond"
+    CERT_ORG="ACME Inc."
+    CERT_OU="IT"
+    CERT_EMAIL="abuse@example.com"
 
     export DB_HOSTNAME
     export DB_ROOT_PASSWORD
@@ -96,6 +109,13 @@ Here's an example of a complete `nt_vars` file:
     export NICTOOL_DB_USER_PASSWORD
     export ROOT_USER_EMAIL
     export ROOT_USER_PASSWORD
+    export CERT_CN
+    export CERT_COUNTRY
+    export CERT_STATE
+    export CERT_LOCALITY
+    export CERT_ORG
+    export CERT_OU
+    export CERT_EMAIL
 
 ### Other Configuration Files
 
@@ -117,13 +137,13 @@ In order for `create_tables.pl` to run when you build the NicTool image for the 
 
     sudo docker build --network=nictool -t nictool-web .
 
-It's assumed that you run this within the same directory as the Dockerfile and the required configuration files (`nt_vars`, `nictool.conf`, `nictoolclient.conf`, `nictoolserver.conf`). The `-t nictool-web` specifies the tag for the created docker image. Since there's no specified version (eg `nictool-web:1.0`) then the `latest` tag is implied here.
+The `-t nictool-web` specifies the tag for the created docker image. Since there's no specified version (eg `nictool-web:1.0`) then the `latest` tag is implied here.
 
 ### Running the Image
 
-After the build process completes, fire up the image, exposing port 80. You'll also need to attach it to your bridge network so the webserver can communicate with the database server.
+After the build process completes, fire up the image, exposing port 80 and 443. You'll also need to attach it to your bridge network so the webserver can communicate with the database server.
 
-    sudo docker run -d -p 80:80 -v nt_conf:/usr/local/nictool --net=nictool --name=nictool-web nictool-web
+    sudo docker run -d -p 80:80 -p 443:443 --net=nictool --name=nictool-web nictool-web
 
 You should now be able to access NicTool in a browser by accessing the IP or FQDN of your Docker host. __Note__: If you also want to expose the port for the SOAP API from the container to the Docker host, you could add another `-p 8082:8082` flag to the commandline.
 
