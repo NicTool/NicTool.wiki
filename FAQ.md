@@ -21,7 +21,7 @@ NicTool is written in perl. The client can be run on any platform that has perl 
 
 ### What DNS servers does NicTool work with?
 
-NicTool can export to DNS servers running tinydns, BIND, PowerDNS, MaraDNS, and NSD.
+NicTool can export to DNS servers running tinydns, BIND, PowerDNS, MaraDNS, NSD, and Knot.
 
 ***
 
