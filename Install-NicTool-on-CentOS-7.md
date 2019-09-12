@@ -19,7 +19,7 @@ systemctl enable httpd
 systemctl status httpd
 
 yum -y install curl gcc make gettext gettext-devel rsync libxml2 libxml2-devel
-yum -y install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC perl-ExtUtils-MakeMaker
+yum -y install perl-Net-IP perl-XML-Parser perl-XML-LibXML perl-Digest-HMAC perl-ExtUtils-MakeMaker perl-App-cpanminus
 ```
 
 ### Install NicTool Server & Client
