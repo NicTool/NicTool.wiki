@@ -16,7 +16,7 @@ apt-get install -y curl gcc make gettext rsync libxml2
 apt-get install -y libnet-ip-perl libxml-parser-perl libxml-libxml-perl libdigest-hmac-perl
 apt-get install -y libjson-perl librpc-xml-perl libsoap-lite-perl
 
-apt-get -y install libmodule-build-perl libmime-base32-perl libbind-confparser-perl
+apt-get -y install libmodule-build-perl libmime-base32-perl libmime-base64-perl libbind-confparser-perl
 apt-get -y install libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl
 apt-get -y install libshell-perl libnet-dns-perl libyaml-perl bind9utils
 ```
