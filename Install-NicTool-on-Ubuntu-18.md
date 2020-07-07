@@ -19,8 +19,8 @@ apt-get install -y libjson-perl librpc-xml-perl libsoap-lite-perl
 apt-get -y install libmodule-build-perl libmime-base32-perl libmime-base64-perl libbind-confparser-perl
 apt-get -y install libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl
 apt-get -y install libshell-perl libnet-dns-perl libyaml-perl bind9utils
-apt-get -y install libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl libperl-prereqscanner-perl libcgi-pm-perl
-apt-get -y install libtest-pod-perl libtest-output-perl
+apt-get -y install libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl libcgi-pm-perl
+apt-get -y install libtest-pod-perl libtest-output-perl libperl-prereqscanner-perl 
 ```
 
 ### Install NicTool Server & Client
