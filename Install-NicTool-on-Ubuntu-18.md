@@ -15,6 +15,10 @@ apt-get install -y apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev libapac
 apt-get install -y curl gcc make gettext rsync libxml2
 apt-get install -y libnet-ip-perl libxml-parser-perl libxml-libxml-perl libdigest-hmac-perl
 apt-get install -y libjson-perl librpc-xml-perl libsoap-lite-perl
+
+apt-get -y install libmodule-build-perl libmime-base32-perl libbind-confparser-perl
+apt-get -y install libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl
+apt-get -y install libshell-perl libnet-dns-perl libyaml-perl bind9utils
 ```
 
 ### Install NicTool Server & Client
@@ -26,17 +30,10 @@ tar -xzf client/NicToolClient-2.??.tar.gz
 mv server foo; mv NicToolServer-2.?? server
 mv client bar; mv NicToolClient-2.?? client
 rm -rf foo bar
-cd client; perl Makefile.PL; make; sudo make install clean
-cd ../server; perl Makefile.PL; make; sudo make install clean
+cd client; perl bin/install_deps.pl; perl Makefile.PL; make; sudo make install clean
+cd ../server; perl bin/nt_install_deps.pl; perl Makefile.PL; make; sudo make install clean
 ```
-### Install NicTool perl dependencies
-```
-apt-get -y install libmodule-build-perl libmime-base32-perl libbind-confparser-perl
-apt-get -y install libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl
-apt-get -y install libshell-perl libnet-dns-perl libyaml-perl bind9utils
-cd /usr/local/nictool/server; perl bin/nt_install_deps.pl
-cd /usr/local/nictool/client; perl bin/install_deps.pl
-```
+
 ### Install NicTool database
 ```
 cd /usr/local/nictool/server/sql
