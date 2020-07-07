@@ -9,7 +9,7 @@ apt-get upgrade
 On Ubuntu Server, it helps to pre-install a few dependencies.
 
 ```
-apt-get install -y mysql-client mysql-server libdbix-simple-perl libdbd-mysql-perl
+apt-get install -y mysql-client mysql-server libdbi-perl libdbix-simple-perl libdbd-mysql-perl
 apt-get install -y apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev libapache-dbi-perl
 
 apt-get install -y curl gcc make gettext rsync libxml2
@@ -19,6 +19,8 @@ apt-get install -y libjson-perl librpc-xml-perl libsoap-lite-perl
 apt-get -y install libmodule-build-perl libmime-base32-perl libmime-base64-perl libbind-confparser-perl
 apt-get -y install libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl
 apt-get -y install libshell-perl libnet-dns-perl libyaml-perl bind9utils
+apt-get -y install libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl libperl-prereqscanner-perl libcgi-pm-perl
+apt-get -y install libtest-pod-perl libtest-output-perl
 ```
 
 ### Install NicTool Server & Client
