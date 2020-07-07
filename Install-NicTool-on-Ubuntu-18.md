@@ -1,4 +1,4 @@
-### Update Ubuntu 16.04
+### Update Ubuntu 18.04
 
 ```
 apt-get update
