@@ -12,7 +12,7 @@ On Ubuntu Server, it helps to pre-install a few dependencies.
 apt-get install -y mysql-client mysql-server libdbi-perl libdbix-simple-perl libdbd-mysql-perl
 apt-get install -y apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev libapache-dbi-perl
 
-apt-get install -y curl gcc make gettext rsync libxml2 git
+apt-get install -y curl gcc make gettext rsync libxml2 git cpanminus
 apt-get install -y libnet-ip-perl libxml-parser-perl libxml-libxml-perl libdigest-hmac-perl
 apt-get install -y libjson-perl librpc-xml-perl libsoap-lite-perl
 
