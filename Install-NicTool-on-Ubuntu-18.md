@@ -62,5 +62,7 @@ restart apache
 ```
 rm /etc/apache2/sites-enabled/000-default.conf
 sudo a2enmod ssl
+a2dismod mpm_event
+a2enmod mpm_prefork
 service apache2 restart
 ```
