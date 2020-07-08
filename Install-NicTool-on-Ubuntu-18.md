@@ -25,13 +25,8 @@ apt-get -y install libtest-pod-perl libtest-output-perl libperl-prereqscanner-pe
 
 ### Install NicTool Server & Client
 ```
-mkdir /usr/local/nictool && cd /usr/local/nictool
-tar -xzf ~/NicTool.tar.gz
-tar -xzf server/NicToolServer-2.??.tar.gz
-tar -xzf client/NicToolClient-2.??.tar.gz
-mv server foo; mv NicToolServer-2.?? server
-mv client bar; mv NicToolClient-2.?? client
-rm -rf foo bar
+git clone --depth=50 --branch=194-trusty https://github.com/msimerson/NicTool.git /usr/local/nictool
+cd /usr/local/nictool
 cd client; perl bin/install_deps.pl; perl Makefile.PL; make; sudo make install clean
 cd ../server; perl bin/nt_install_deps.pl; perl Makefile.PL; make; sudo make install clean
 ```
