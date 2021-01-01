@@ -15,7 +15,7 @@ apt-get install -y mysql-client mysql-server libdbi-perl libdbix-simple-perl lib
     libnet-ip-perl libxml-parser-perl libxml-libxml-perl libdigest-hmac-perl \
     libjson-perl librpc-xml-perl libsoap-lite-perl
 
-apt-get -y install libmodule-build-perl libmime-base32-perl libmime-base64-perl libbind-confparser-perl \
+apt-get -y install libmodule-build-perl libmime-base32-perl libbind-confparser-perl \
     libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl \
     libshell-perl libnet-dns-perl libyaml-perl bind9utils \
     libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl libcgi-pm-perl \
