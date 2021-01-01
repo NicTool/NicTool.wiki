@@ -18,8 +18,8 @@ apt-get install -y mysql-client mysql-server libdbi-perl libdbix-simple-perl lib
 apt-get -y install libmodule-build-perl libmime-base32-perl libbind-confparser-perl \
     libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl \
     libshell-perl libnet-dns-perl libyaml-perl bind9utils \
-    libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl libcgi-pm-perl \
-    libtest-pod-perl libtest-output-perl libperl-prereqscanner-perl 
+    libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl \
+    libcgi-pm-perl libtest-pod-perl libtest-output-perl libperl-prereqscanner-perl 
 ```
 
 ### Install NicTool Server & Client
