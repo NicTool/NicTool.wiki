@@ -12,7 +12,7 @@ Installing djbdns will also automatically install ucspi-tcp and daemontools.
 
 ## Enable svscan
 
-    echo "svscan_enable=YES" >> /etc/rc.conf
+    sysrc svscan_enable=YES
     mkdir /var/service
     ln -s /var/service /service
     service svscan start
