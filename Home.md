@@ -29,7 +29,7 @@ A NicTool installation is comprised of:
         * performs a dns trace from the roots and validates the delegation
 * Add a new AJAX API (deprecate SOAP and XML/RPC) [#275](https://github.com/msimerson/NicTool/discussions/275)
     * [NicTool API - get_zone_records XML error](https://www.tnpi.net/support/forums/index.php/topic,1048.0.html)
-* ANSI SQL, compatible with MySQL, Postgres, SQLite, etc. (work in progress)
+* <s>ANSI SQL, compatible with MySQL, Postgres, SQLite, etc. (work in progress)</s> [#284](https://github.com/msimerson/NicTool/discussions/284)
 * External authentication providers
     * [Integrating Nictool with Active Directory](https://www.tnpi.net/support/forums/index.php/topic,941.0.html)
 * Zone Templates: create a zone and designate it as a template by publishing to zero nameservers. Any zones thus designated become available in the "Templates" dropdown when creating a new zone (or batch of zones).
