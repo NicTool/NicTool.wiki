@@ -22,7 +22,7 @@ A NicTool installation is comprised of:
 ### Future Plans / Wishlist
 
 * NicTool Server wants to be rewritten in Go or Node.js
-* NicTool Client wants to be rewritten as a JS web app (this is slowly happening)
+* NicTool Client wants to be rewritten as a JS web app [#279](https://github.com/msimerson/NicTool/discussions/279)
     * Interactive "check this zone" feature that:
         * sends a DNS query to each nameserver and validates that the NS is up-to-date.
         * performs a whois query and makes sure NS records match NicTool
