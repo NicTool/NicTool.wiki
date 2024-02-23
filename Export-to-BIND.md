@@ -12,7 +12,9 @@
 
 These directions assume you already have [NicTool Server installed](http://www.nictool.com/docs/server/install.shtml).
 
-    # cd /usr/local/nictool; mkdir ns1.example.com
+    # cd /usr/local/nictool
+    # mkdir ns1.example.com
+    # chown nictool:nictool ns1.example.com
     # cd ns1.example.com
     # ln -s ../server/bin/nt_export.pl
     # su -m nictool -c ./nt_export.pl
