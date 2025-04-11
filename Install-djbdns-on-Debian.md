@@ -35,4 +35,18 @@ and readproctitle has no errors:
     13022 ?        S      0:00 readproctitle service errors: ..............................................
 
 
+## Systemd start script
 
+```sh
+cat /lib/systemd/system/daemontools.service
+[Unit]
+Description=DJB daemontools
+After=sysinit.target
+
+[Service]
+ExecStart=/command/svscanboot
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
