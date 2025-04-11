@@ -35,7 +35,9 @@ and readproctitle has no errors:
     13022 ?        S      0:00 readproctitle service errors: ..............................................
 
 
-## Systemd start script
+## Systemd start scripts
+
+### for daemontools
 
 ```sh
 cat /lib/systemd/system/daemontools.service
@@ -46,6 +48,26 @@ After=sysinit.target
 [Service]
 ExecStart=/command/svscanboot
 Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### for a NS export
+
+```
+cat /lib/systemd/system/ns1-export.service
+[Unit]
+Description=ns1.example.com DNS Export
+After=network.target
+
+[Service]
+Type=simple
+User=ns-export
+WorkingDirectory=/usr/local/nictool/ns1.example.com
+ExecStart=perl /usr/local/nictool/server/bin/nt_export.pl -nsid 1 -daemon -pfextra
+Restart=always
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
