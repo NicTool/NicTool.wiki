@@ -10,6 +10,8 @@
 
     Included in the NicTool Server distribution is the file bin/nt_powerdns.pl. That script is a PowerDNS coprocess backend. Edit the database connection parameters in it, configure PowerDNS to use it as a backend, and PowerDNS serves the DNS data directly from the NicTool database.
 
+    2026 Note: See [PR #329](https://github.com/NicTool/NicTool/pull/329) for a pdns.conf example.
+
 3. PowerDNS [tinydns backend](http://doc.powerdns.com/html/tinydnsbackend.html)
 
     Configure NicTool to export to tinydns. PowerDNS can serve directly from the resulting data.cdb file.
