@@ -11,11 +11,11 @@ On Ubuntu Server, it helps to pre-install a few dependencies.
 ```
 apt install -y mysql-client mysql-server libdbi-perl libdbix-simple-perl libdbd-mysql-perl \
     apache2 libapache2-mod-perl2 libapache2-mod-perl2-dev libapache-dbi-perl \
-    curl gcc make gettext rsync git cpanminus \
+    curl build-essential libcrypt-dev gettext rsync git cpanminus \
     libnet-ip-perl libxml-parser-perl libxml-libxml-perl libdigest-hmac-perl \
     libjson-perl librpc-xml-perl libsoap-lite-perl \
     libmodule-build-perl libmime-base32-perl libbind-confparser-perl \
-    libssl-dev libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl \
+    libssl-dev libcryptx-perl libcrypt-openssl-rsa-perl libcrypt-openssl-dsa-perl \
     libshell-perl libnet-dns-perl libyaml-perl bind9-utils \
     libwww-perl liburi-perl libmime-tools-perl libmailtools-perl libfile-sharedir-perl \
     libcgi-pm-perl libtest-pod-perl libtest-output-perl libperl-prereqscanner-perl
